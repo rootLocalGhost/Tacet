@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a crash, UI glitch, or unexpected package/Shizuku behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue in Tacet! Please fill out the details below.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Tacet
+        2. Tap on ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: Tacet version
+      placeholder: "e.g., 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: android_device
+    attributes:
+      label: Device & Android version
+      placeholder: "e.g., Pixel 8, Android 16 (API 36)"
+    validations:
+      required: true
+  - type: dropdown
+    id: privilege_mode
+    attributes:
+      label: Privilege Mode
+      options:
+        - Shizuku (Wireless Debugging / ADB)
+        - Sui / Root Bridge
+        - Root (su) fallback
+        - Read-Only (No Shizuku)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logcat / error message
+      render: text
