@@ -1,0 +1,779 @@
+package dev.tacet.debloater.ui.screens
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Clear
+import androidx.compose.material.icons.rounded.FilterList
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.FrameRateCategory
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.preferredFrameRate
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import dev.tacet.debloater.core.shizuku.model.PackageActionType
+import dev.tacet.debloater.core.uad.model.DebloatPackageItem
+import dev.tacet.debloater.core.uad.model.PackageFilterTab
+import dev.tacet.debloater.core.uad.model.RemovalTier
+import dev.tacet.debloater.core.uad.model.UadSyncState
+import dev.tacet.debloater.ui.components.ConnectedFilterBar
+import dev.tacet.debloater.ui.components.ExpressiveFloatingToolbar
+import dev.tacet.debloater.ui.components.RiskBadgeContainer
+import dev.tacet.debloater.ui.components.ShizukuRecoveryBanner
+import dev.tacet.debloater.ui.components.SlideToConfirmSheet
+import dev.tacet.debloater.ui.icons.AppIcon
+import dev.tacet.debloater.ui.theme.TacetMonospaceStyles
+import dev.tacet.debloater.ui.theme.TacetMotion
+import dev.tacet.debloater.ui.theme.LocalRiskTierColors
+import dev.tacet.debloater.ui.viewmodel.DebloaterUiState
+
+private val IdlePackageRowShape = RoundedCornerShape(16.dp)
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun PackageListScreen(
+    state: DebloaterUiState,
+    onSearchQueryChanged: (String) -> Unit,
+    onFilterTabSelected: (PackageFilterTab) -> Unit,
+    onRiskFilterSelected: (RemovalTier?) -> Unit,
+    onToggleShowSystemOnly: () -> Unit,
+    onToggleShowUninstalledOrDisabled: () -> Unit,
+    onToggleShowUncategorized: () -> Unit,
+    onTogglePackageSelection: (String) -> Unit,
+    onClearSelection: () -> Unit,
+    onInspectPackage: (DebloatPackageItem) -> Unit,
+    onDismissInspectPackage: () -> Unit,
+    onRequestPackageAction: (DebloatPackageItem, PackageActionType) -> Unit,
+    onRequestBatchAction: (PackageActionType) -> Unit,
+    onExportSelectedPreset: () -> Unit,
+    onConfirmPendingDestructive: () -> Unit,
+    onDismissPendingDestructive: () -> Unit,
+    onRequestShizukuPermission: () -> Unit,
+    onRefresh: () -> Unit,
+    onOpenSnapshots: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenSetup: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Scaffold(
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            contentWindowInsets = WindowInsets.safeDrawing.only(
+                WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
+            ),
+            topBar = {
+                MediumFlexibleTopAppBar(
+                    title = {
+                        Text(
+                            text = if (state.selectedPackages.isNotEmpty()) {
+                                "${state.selectedPackages.size} selected"
+                            } else {
+                                "Tacet"
+                            },
+                            fontWeight = FontWeight.Bold,
+                        )
+                    },
+                    subtitle = {
+                        Text(
+                            text = if (state.selectedPackages.isNotEmpty()) {
+                                "Tap icon to inspect • Tap row to toggle"
+                            } else {
+                                "Silence the bloat • ${state.packages.size} packages"
+                            },
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    },
+                    actions = {
+                        IconButton(onClick = onRefresh, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                imageVector = Icons.Rounded.Refresh,
+                                contentDescription = "Refresh installed packages",
+                            )
+                        }
+                        IconButton(onClick = onOpenSnapshots, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                imageVector = Icons.Rounded.History,
+                                contentDescription = "Snapshots and Presets",
+                            )
+                        }
+                        IconButton(onClick = onOpenSettings, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                imageVector = Icons.Rounded.Settings,
+                                contentDescription = "Settings and Definition Lists",
+                            )
+                        }
+                    },
+                    scrollBehavior = scrollBehavior,
+                )
+            },
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .widthIn(max = 840.dp),
+                ) {
+                    if (state.isBusyAction || state.syncState == UadSyncState.SYNCING) {
+                        LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    }
+
+                    // M3 Expressive Tonal Search Pill
+                    TextField(
+                        value = state.searchQuery,
+                        onValueChange = onSearchQueryChanged,
+                        placeholder = { Text("Search your enemy!") },
+                        leadingIcon = {
+                            Icon(Icons.Rounded.Search, contentDescription = null)
+                        },
+                        trailingIcon = {
+                            if (state.searchQuery.isNotEmpty()) {
+                                IconButton(
+                                    onClick = { onSearchQueryChanged("") },
+                                    shapes = IconButtonDefaults.shapes(),
+                                ) {
+                                    Icon(Icons.Rounded.Clear, contentDescription = "Clear search")
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        shape = CircleShape,
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent,
+                            disabledIndicatorColor = Color.Transparent,
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 6.dp),
+                    )
+
+                // M3 Expressive Connected Button Group filter tabs
+                ConnectedFilterBar(
+                    selectedTab = state.selectedTab,
+                    tabCounts = state.tabCounts,
+                    onTabSelected = onFilterTabSelected,
+                    modifier = Modifier.padding(vertical = 6.dp),
+                )
+
+                // Persistent Filter Toggles & Risk Tier Chips
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    FilterChip(
+                        selected = state.showSystemOnly,
+                        onClick = onToggleShowSystemOnly,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.FilterList,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        label = { Text("System Only") },
+                    )
+
+                    FilterChip(
+                        selected = state.showUninstalledOrDisabled,
+                        onClick = onToggleShowUninstalledOrDisabled,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = if (state.showUninstalledOrDisabled) {
+                                    Icons.Rounded.Visibility
+                                } else {
+                                    Icons.Rounded.VisibilityOff
+                                },
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        label = { Text("Uninstalled / Disabled") },
+                    )
+
+                    FilterChip(
+                        selected = state.showUncategorized,
+                        onClick = onToggleShowUncategorized,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = if (state.showUncategorized) {
+                                    Icons.Rounded.Visibility
+                                } else {
+                                    Icons.Rounded.VisibilityOff
+                                },
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        label = { Text("Unclassified (${state.unclassifiedCount})") },
+                    )
+
+                    listOf(
+                        RemovalTier.RECOMMENDED,
+                        RemovalTier.ADVANCED,
+                        RemovalTier.EXPERT,
+                        RemovalTier.UNSAFE,
+                    ).forEach { tier ->
+                        FilterChip(
+                            selected = state.selectedRiskFilter == tier,
+                            onClick = { onRiskFilterSelected(tier) },
+                            label = { Text(tier.label) },
+                        )
+                    }
+                }
+
+                val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .preferredFrameRate(FrameRateCategory.High),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 6.dp,
+                        bottom = navBarBottom + if (state.selectedPackages.isNotEmpty()) 112.dp else 24.dp,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    item(key = "shizuku_recovery_banner", contentType = "banner") {
+                        ShizukuRecoveryBanner(
+                            status = state.privilegeStatus,
+                            onRequestPermission = onRequestShizukuPermission,
+                            onRefreshStatus = onRefresh,
+                            onOpenSetup = onOpenSetup,
+                            modifier = Modifier.padding(bottom = 4.dp),
+                        )
+                    }
+
+                    if (state.isLoading && state.packages.isEmpty()) {
+                        item(key = "loading_indicator", contentType = "loading") {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 48.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                LoadingIndicator(modifier = Modifier.size(56.dp))
+                            }
+                        }
+                    } else if (state.packages.isEmpty()) {
+                        item(key = "empty_state", contentType = "empty") {
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 24.dp),
+                                shape = MaterialTheme.shapes.extraLarge,
+                                color = MaterialTheme.colorScheme.surfaceContainer,
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(24.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    Text(
+                                        text = "No matching packages",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                    )
+                                    Text(
+                                        text = if (!state.showUncategorized && state.unclassifiedCount > 0) {
+                                            "Unclassified packages (${state.unclassifiedCount}) are currently hidden to keep the list clean."
+                                        } else {
+                                            "Try clearing your search query or adjusting filter toggles."
+                                        },
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    if (!state.showUncategorized && state.unclassifiedCount > 0) {
+                                        FilledTonalButton(
+                                            onClick = onToggleShowUncategorized,
+                                            shapes = ButtonDefaults.shapes(),
+                                        ) {
+                                            Text("Show Unclassified Packages")
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        items(
+                            items = state.packages,
+                            key = { it.packageName },
+                            contentType = { "package_row" },
+                        ) { item ->
+                            val isSelected = item.packageName in state.selectedPackages
+                            PackageRowItem(
+                                item = item,
+                                isSelected = isSelected,
+                                inSelectionMode = state.selectedPackages.isNotEmpty(),
+                                onInspect = { onInspectPackage(item) },
+                                onEnterSelectionMode = { onTogglePackageSelection(item.packageName) },
+                                onToggleSelect = { onTogglePackageSelection(item.packageName) },
+                            )
+                        }
+                    }
+                }
+                }
+            }
+        }
+
+        // M3 Expressive Floating Action Toolbar for Batch Operations
+        ExpressiveFloatingToolbar(
+            selectedCount = state.selectedPackages.size,
+            onFreezeSelected = { onRequestBatchAction(PackageActionType.DISABLE_FREEZE) },
+            onUninstallSelected = { onRequestBatchAction(PackageActionType.UNINSTALL_USER_0) },
+            onExportPreset = onExportSelectedPreset,
+            onClearSelection = onClearSelection,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(bottom = 16.dp),
+        )
+    }
+
+    // Package Detail & Dependency Inspector Sheet
+    state.inspectedPackage?.let { inspected ->
+        PackageDetailSheet(
+            item = inspected,
+            guardrailReport = state.inspectedGuardrail,
+            isInspecting = state.isInspectingDependencies,
+            isPrivilegedReady = state.privilegeStatus.isOperational,
+            onDismiss = onDismissInspectPackage,
+            onAction = { action -> onRequestPackageAction(inspected, action) },
+        )
+    }
+
+    // Destructive Slide-to-Confirm Guardrail Sheet for Unsafe/Expert packages
+    state.pendingConfirmation?.let { pending ->
+        SlideToConfirmSheet(
+            targetPackages = pending.packages,
+            pendingAction = pending.action,
+            guardrailReport = pending.guardrailReport,
+            onDismiss = onDismissPendingDestructive,
+            onConfirmed = onConfirmPendingDestructive,
+        )
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun PackageRowItem(
+    item: DebloatPackageItem,
+    isSelected: Boolean,
+    inSelectionMode: Boolean,
+    onInspect: () -> Unit,
+    onEnterSelectionMode: () -> Unit,
+    onToggleSelect: () -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    val riskPalette = LocalRiskTierColors.current.forTier(item.removalTier)
+
+    val cornerRadius by animateDpAsState(
+        targetValue = if (isSelected) 24.dp else 16.dp,
+        animationSpec = TacetMotion.dpBouncySpring(),
+        label = "rowCorner",
+    )
+
+    val containerColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
+        animationSpec = TacetMotion.crispEffectsSpring(),
+        label = "rowContainer",
+    )
+
+    val iconScale by animateFloatAsState(
+        targetValue = if (isSelected) 1.08f else 1.0f,
+        animationSpec = TacetMotion.bouncySpatialSpring(),
+        label = "checkScale",
+    )
+
+    val borderStroke = when {
+        isSelected -> BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+        item.removalTier == RemovalTier.UNSAFE -> BorderStroke(1.dp, riskPalette.border.copy(alpha = 0.6f))
+        else -> null
+    }
+
+    val shape = if (cornerRadius == 16.dp) IdlePackageRowShape else RoundedCornerShape(cornerRadius)
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .then(
+                if (!inSelectionMode) {
+                    Modifier.combinedClickable(
+                        onClick = onInspect,
+                        onLongClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onEnterSelectionMode()
+                        },
+                    )
+                } else {
+                    Modifier
+                },
+            ),
+        shape = shape,
+        color = containerColor,
+        border = borderStroke,
+    ) {
+        if (!inSelectionMode) {
+            // Normal Mode: tapping anywhere on the card opens Package Details; long-press selects
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                PackageAppIcon(
+                    item = item,
+                    inSelectionMode = false,
+                )
+
+                PackageRowDetails(
+                    item = item,
+                    modifier = Modifier.weight(1f),
+                )
+
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        } else {
+            // Selection Mode: split horizontal hitbox (~24% left inspect icon zone | ~76% right selection toggle zone)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // Zone 1 (~24% width): Tap opens Package Details Sheet without exiting Selection Mode
+                Box(
+                    modifier = Modifier
+                        .weight(0.24f)
+                        .fillMaxHeight()
+                        .background(
+                            MaterialTheme.colorScheme.surfaceContainerHighest.copy(
+                                alpha = if (isSelected) 0.25f else 0.45f,
+                            ),
+                        )
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = "Inspect ${item.appLabel} details",
+                            onClick = onInspect,
+                        )
+                        .semantics {
+                            contentDescription = "Inspect ${item.appLabel} details"
+                        }
+                        .padding(vertical = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    PackageAppIcon(
+                        item = item,
+                        inSelectionMode = true,
+                    )
+                }
+
+                // Subtle visual separation between inspect zone and toggle zone
+                VerticalDivider(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .padding(vertical = 10.dp),
+                    thickness = 1.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                )
+
+                // Zone 2 (~76% width): Tap anywhere toggles item selection with spring feedback
+                Row(
+                    modifier = Modifier
+                        .weight(0.76f)
+                        .fillMaxHeight()
+                        .combinedClickable(
+                            onClick = onToggleSelect,
+                            onLongClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onToggleSelect()
+                            },
+                        )
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    PackageRowDetails(
+                        item = item,
+                        modifier = Modifier.weight(1f),
+                    )
+
+                    val selectionSpatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+                    val selectionEffectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+                    AnimatedContent(
+                        targetState = isSelected,
+                        transitionSpec = {
+                            (scaleIn(selectionSpatialSpec) + fadeIn(selectionEffectsSpec)) togetherWith
+                                (scaleOut(selectionEffectsSpec) + fadeOut(selectionEffectsSpec))
+                        },
+                        label = "selectionIcon",
+                    ) { checked ->
+                        if (checked) {
+                            Surface(
+                                shape = MaterialShapes.Cookie6Sided.toShape(),
+                                color = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    },
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CheckCircle,
+                                        contentDescription = "Selected ${item.appLabel}",
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
+                        } else {
+                            Icon(
+                                imageVector = Icons.Rounded.RadioButtonUnchecked,
+                                contentDescription = "Select ${item.appLabel}",
+                                tint = MaterialTheme.colorScheme.outline,
+                                modifier = Modifier
+                                    .size(26.dp)
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PackageAppIcon(
+    item: DebloatPackageItem,
+    inSelectionMode: Boolean,
+) {
+    Box(contentAlignment = Alignment.Center) {
+        if (inSelectionMode) {
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f),
+                border = BorderStroke(
+                    width = 1.5.dp,
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+                ),
+                modifier = Modifier.size(54.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    AsyncImage(
+                        model = AppIcon(item.packageName),
+                        contentDescription = "${item.appLabel} icon",
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape),
+                    )
+                }
+            }
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .size(18.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Info,
+                    contentDescription = null,
+                    modifier = Modifier.padding(2.dp),
+                )
+            }
+        } else {
+            AsyncImage(
+                model = AppIcon(item.packageName),
+                contentDescription = "${item.appLabel} icon",
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(MaterialTheme.shapes.medium),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PackageRowDetails(
+    item: DebloatPackageItem,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = item.appLabel,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (!item.isInstalledForUser0) {
+                StatusTag("Uninstalled")
+            } else if (!item.isEnabled) {
+                StatusTag("Frozen")
+            }
+        }
+
+        Text(
+            text = item.packageName,
+            style = TacetMonospaceStyles.packageId,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+
+        Spacer(Modifier.height(2.dp))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            RiskBadgeContainer(tier = item.removalTier, compact = true)
+            Text(
+                text = item.listCategory,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun StatusTag(text: String) {
+    Surface(
+        shape = MaterialTheme.shapes.extraSmall,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+        )
+    }
+}

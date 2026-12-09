@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="432dp"
+            android:height="432dp"
+            android:viewportWidth="432"
+            android:viewportHeight="432">
+
+            <!-- Centered inside the 288dp Android 12+ SplashScreen visible circle -->
+            <group
+                android:name="emblem_root"
+                android:pivotX="54"
+                android:pivotY="54"
+                android:scaleX="3.1"
+                android:scaleY="3.1"
+                android:translateX="162"
+                android:translateY="162">
+
+                <group
+                    android:name="arcs_group"
+                    android:pivotX="54"
+                    android:pivotY="54"
+                    android:rotation="-24">
+                    <path
+                        android:name="arc_top"
+                        android:pathData="M27.11,64.86 A29,29 0,0 1,64.86 27.11"
+                        android:strokeColor="@color/tacet_logo_ring"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="3.5"
+                        android:trimPathEnd="0.2" />
+                    <path
+                        android:name="arc_bottom"
+                        android:pathData="M80.89,43.14 A29,29 0,0 1,43.14 80.89"
+                        android:strokeColor="@color/tacet_logo_ring"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="3.5"
+                        android:trimPathEnd="0.2" />
+                </group>
+
+                <group
+                    android:name="bars_group"
+                    android:pivotX="54"
+                    android:pivotY="54"
+                    android:scaleX="0.72"
+                    android:scaleY="0.72">
+                    <path
+                        android:name="bars_path"
+                        android:pathData="M41,43 L41,57 M54,34 L54,44 M54,64 L54,74 M67,51 L67,65"
+                        android:strokeColor="@color/tacet_logo_primary"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="5.5" />
+                </group>
+
+                <path
+                    android:name="slash_path"
+                    android:pathData="M36,72 L72,36"
+                    android:strokeColor="@color/tacet_logo_secondary"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="6.0"
+                    android:trimPathEnd="0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="arcs_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="680"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="rotation"
+                android:valueFrom="-24"
+                android:valueTo="0"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="arc_top">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="560"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0.2"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="arc_bottom">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="560"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0.2"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="bars_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="520"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.72"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="520"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.72"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="slash_path">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="540"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:startOffset="180"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

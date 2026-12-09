@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fallback tokens for API 26–30; API 31+ uses system Material You colors in values-v31 -->
+    <color name="tacet_splash_background">#F6FAFC</color>
+    <color name="tacet_logo_bg_start">#B6EAFF</color>
+    <color name="tacet_logo_bg_end">#CFE6F1</color>
+    <color name="tacet_logo_ring">#0083A1</color>
+    <color name="tacet_logo_primary">#00677F</color>
+    <color name="tacet_logo_secondary">#5A5B7E</color>
+</resources>

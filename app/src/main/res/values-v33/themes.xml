@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Tacet.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tacet_splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_tacet_splash</item>
+        <item name="windowSplashScreenAnimationDuration">900</item>
+        <item name="android:windowSplashScreenBehavior">icon_preferred</item>
+        <item name="postSplashScreenTheme">@style/Theme.Tacet</item>
+    </style>
+</resources>
