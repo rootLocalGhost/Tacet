@@ -1,0 +1,5 @@
+- Initial v1.0.0 release of Tacet
+- Material 3 Expressive UI with dynamic color, spring physics, and morphing shapes
+- Rootless Shizuku (--user 0) uninstall/reinstall and freeze/unfreeze actions
+- Bidirectional dumpsys & UAD-ng bootloop guardrail inspector with slide-to-confirm
+- Offline-first multi-source definition lists, rollback snapshots, and SAF JSON presets

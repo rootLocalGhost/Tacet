@@ -1,0 +1,9 @@
+Tacet ("Silence the bloat") is a rootless, offline-first Android system debloater and package manager built with Jetpack Compose and Material 3 Expressive.
+
+Key Features:
+- Rootless & Reversible (--user 0): Uninstall, reinstall, freeze, or unfreeze OEM and carrier bloatware using Shizuku (with optional su fallback on rooted devices).
+- Bidirectional Bootloop Guardrails: Inspects live dumpsys package dependencies, reverse neededBy links, and critical system providers (WebView, Trichrome, SystemUI, Launcher, InputMethod) before removal.
+- Slide-to-Confirm Protection: High-risk (Expert/Unsafe) or dependency-linked actions require an intentional slide-to-confirm gesture with TalkBack/Switch Access support.
+- Multi-Source Offline Definitions: Ships with bundled UAD-ng and community OEM lists (Pixel, Samsung, Xiaomi HyperOS, BBK/ColorOS/OnePlus/Vivo, Motorola/Huawei, Transsion/Infinix/Tecno), plus custom remote URLs and local JSON import.
+- Instant Rollback Snapshots & Presets: Every change writes a local Room rollback snapshot for one-tap undo and portable SAF JSON preset export/import.
+- Zero Telemetry: No analytics, no ads, no cloud backups; network access is used solely for optional definition list syncs.
