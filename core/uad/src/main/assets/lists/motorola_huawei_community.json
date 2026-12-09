@@ -1,0 +1,132 @@
+[
+  {
+    "id": "com.motorola.demo",
+    "listCategory": "Oem",
+    "description": "Motorola retail store demo mode app.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Motorola"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.motorola.genie",
+    "listCategory": "Oem",
+    "description": "Motorola Device Help diagnostics & support app.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Motorola"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.motorola.help",
+    "listCategory": "Oem",
+    "description": "Moto Help support companion.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Motorola"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.motorola.moto",
+    "listCategory": "Oem",
+    "description": "Moto Actions & Gestures hub (chop flashlight, twist camera). Keep if you use Moto gestures.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Motorola", "Gestures"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.motorola.gamemode",
+    "listCategory": "Oem",
+    "description": "Moto Gametime gaming overlay.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Motorola", "Gaming"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.motorola.ccc.ota",
+    "listCategory": "Oem",
+    "description": "Motorola OTA Software Update service.",
+    "removalTier": "Expert",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Motorola", "OTA"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.lenovo.lsf.user",
+    "listCategory": "Oem",
+    "description": "Lenovo ID account framework.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Lenovo", "Motorola", "Account"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.huawei.appmarket",
+    "listCategory": "Oem",
+    "description": "Huawei AppGallery marketplace.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Huawei", "Store"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.huawei.himovie.overseas",
+    "listCategory": "Oem",
+    "description": "Huawei Video streaming client.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Huawei", "Media"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.huawei.browser",
+    "listCategory": "Oem",
+    "description": "Huawei Browser preinstalled web client.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Huawei", "Browser"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.huawei.hicloud",
+    "listCategory": "Oem",
+    "description": "Huawei Cloud sync & backup service.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Huawei", "Cloud"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.hihonor.appmarket",
+    "listCategory": "Oem",
+    "description": "Honor App Market marketplace.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Honor", "Store"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  },
+  {
+    "id": "com.huawei.android.launcher",
+    "listCategory": "Oem",
+    "description": "EMUI / HarmonyOS System Launcher. Removing breaks home & recents navigation.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Huawei", "Launcher", "Critical"],
+    "sourceName": "Motorola / Lenovo / Huawei / Honor Community"
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "com.samsung.android.bixby.agent",
+    "listCategory": "Oem",
+    "description": "Samsung Bixby Voice assistant. Safe to remove if you use Google Assistant or no voice assistant.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "Assistant"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.bixby.wakeup",
+    "listCategory": "Oem",
+    "description": "Bixby Voice wake-word listener service.",
+    "removalTier": "Recommended",
+    "dependencies": ["com.samsung.android.bixby.agent"],
+    "neededBy": [],
+    "labels": ["Samsung", "Telemetry"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.app.spage",
+    "listCategory": "Oem",
+    "description": "Samsung Free / Bixby Home launcher feed.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "LauncherFeed"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.ardrawing",
+    "listCategory": "Oem",
+    "description": "Samsung AR Doodle camera add-on.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "AR"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.aremoji",
+    "listCategory": "Oem",
+    "description": "Samsung AR Emoji avatar generator.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "AR"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.game.gamehome",
+    "listCategory": "Oem",
+    "description": "Samsung Gaming Hub / Game Launcher.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "Gaming"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.game.gametools",
+    "listCategory": "Oem",
+    "description": "Samsung Game Booster overlay tools.",
+    "removalTier": "Advanced",
+    "dependencies": ["com.samsung.android.game.gos"],
+    "neededBy": [],
+    "labels": ["Samsung", "Gaming"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.game.gos",
+    "listCategory": "Oem",
+    "description": "Samsung Game Optimizing Service. Disabling may change thermal/performance throttling.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": ["com.samsung.android.game.gametools"],
+    "labels": ["Samsung", "Performance"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.app.tips",
+    "listCategory": "Oem",
+    "description": "Samsung Tips onboarding & manual.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.scloud",
+    "listCategory": "Oem",
+    "description": "Samsung Cloud backup & sync agent.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "Cloud"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.knox.analytics.uploader",
+    "listCategory": "Oem",
+    "description": "Samsung Knox analytics uploader daemon.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "Telemetry"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.sec.android.app.launcher",
+    "listCategory": "Oem",
+    "description": "One UI Home launcher. Removing without another installed home launcher breaks navigation.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "Launcher", "Critical"],
+    "sourceName": "Samsung One UI Community"
+  },
+  {
+    "id": "com.samsung.android.honeyboard",
+    "listCategory": "Oem",
+    "description": "Samsung Keyboard. Ensure an alternative keyboard is enabled before freezing or removing.",
+    "removalTier": "Expert",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "InputMethod"],
+    "sourceName": "Samsung One UI Community"
+  }
+]

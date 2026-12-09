@@ -1,0 +1,112 @@
+[
+  {
+    "id": "com.miui.analytics",
+    "listCategory": "Oem",
+    "description": "Xiaomi MIUI/HyperOS telemetry & analytics collector.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Telemetry"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.miui.msa.global",
+    "listCategory": "Oem",
+    "description": "MIUI System Ads (MSA) service serving promotional banners inside system apps.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Ads"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.miui.daemon",
+    "listCategory": "Oem",
+    "description": "MIUI/HyperOS background diagnostic logging daemon.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Telemetry"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.xiaomi.mipicks",
+    "listCategory": "Oem",
+    "description": "GetApps (Xiaomi preinstalled app store). Safe to remove if using Play Store.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Store"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.miui.player",
+    "listCategory": "Oem",
+    "description": "Xiaomi Mi Music player with ad integrations.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Media"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.miui.videoplayer",
+    "listCategory": "Oem",
+    "description": "Xiaomi Mi Video player.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Media"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.mi.globalbrowser",
+    "listCategory": "Oem",
+    "description": "Mi Browser preinstalled web browser.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Browser"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.miui.yellowpage",
+    "listCategory": "Oem",
+    "description": "MIUI Yellow Pages caller directory extension.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.xiaomi.joyose",
+    "listCategory": "Oem",
+    "description": "Xiaomi Joyose gaming & thermal cloud profile daemon.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Gaming"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.miui.home",
+    "listCategory": "Oem",
+    "description": "MIUI/HyperOS System Launcher. Removing breaks recents & home navigation without a replacement.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Launcher", "Critical"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  },
+  {
+    "id": "com.miui.securitycenter",
+    "listCategory": "Oem",
+    "description": "HyperOS/MIUI Security Center. Removing causes severe bootloop on Xiaomi ROMs!",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": ["com.android.systemui"],
+    "labels": ["Xiaomi", "BootloopRisk"],
+    "sourceName": "Xiaomi / HyperOS Community"
+  }
+]

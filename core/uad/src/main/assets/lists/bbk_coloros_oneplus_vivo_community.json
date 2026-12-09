@@ -1,0 +1,202 @@
+[
+  {
+    "id": "com.heytap.market",
+    "listCategory": "Oem",
+    "description": "HeyTap App Market (OPPO / Realme / OnePlus store). Safe to remove if using Play Store.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Store"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.heytap.browser",
+    "listCategory": "Oem",
+    "description": "HeyTap / ColorOS Internet Browser.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Browser"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.heytap.cloud",
+    "listCategory": "Oem",
+    "description": "HeyTap Cloud backup client.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Cloud"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.heytap.themestore",
+    "listCategory": "Oem",
+    "description": "HeyTap Theme Store for ColorOS / Realme UI.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "Customization"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.heytap.pictorial",
+    "listCategory": "Oem",
+    "description": "HeyTap Lockscreen Magazine carousel.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "Ads"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.heytap.music",
+    "listCategory": "Oem",
+    "description": "ColorOS / Realme Music player.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "Media"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.coloros.gamespace",
+    "listCategory": "Oem",
+    "description": "ColorOS / Realme Game Space overlay.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "Gaming"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.oplus.games",
+    "listCategory": "Oem",
+    "description": "Oplus Game Center / Games hub on OxygenOS & ColorOS.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Gaming"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.oppo.quicksearchbox",
+    "listCategory": "Oem",
+    "description": "Global Search launcher bar on ColorOS.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "Ads"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.nearme.statistics.rom",
+    "listCategory": "Oem",
+    "description": "NearMe ROM usage telemetry & analytics service.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Telemetry"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.oplus.crashbox",
+    "listCategory": "Oem",
+    "description": "Oplus background crash log uploader.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Telemetry"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.oplus.logkit",
+    "listCategory": "Oem",
+    "description": "Oplus diagnostic log kit daemon.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Telemetry"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.oneplus.account",
+    "listCategory": "Oem",
+    "description": "OnePlus Account & Red Cable Club integration.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OnePlus", "Account"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.vivo.appstore",
+    "listCategory": "Oem",
+    "description": "Vivo V-Appstore marketplace.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Vivo", "Store"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.vivo.browser",
+    "listCategory": "Oem",
+    "description": "Vivo stock browser.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Vivo", "Browser"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.vivo.game",
+    "listCategory": "Oem",
+    "description": "Vivo Game Center portal.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Vivo", "Gaming"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.bbk.theme",
+    "listCategory": "Oem",
+    "description": "Vivo i Theme store.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Vivo", "Customization"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.oppo.launcher",
+    "listCategory": "Oem",
+    "description": "Default ColorOS / OxygenOS / Realme UI Launcher. Removing breaks recents & home navigation.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["OPPO", "Realme", "OnePlus", "Launcher", "Critical"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.android.launcher",
+    "listCategory": "Oem",
+    "description": "System Home Launcher on AOSP/Oplus/Transsion variants. Do not remove without another launcher.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Launcher", "Critical"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  },
+  {
+    "id": "com.bbk.launcher2",
+    "listCategory": "Oem",
+    "description": "Default Vivo / iQOO Home Launcher. Removing breaks home & recents.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Vivo", "Launcher", "Critical"],
+    "sourceName": "OPPO / Realme / OnePlus / Vivo Community"
+  }
+]

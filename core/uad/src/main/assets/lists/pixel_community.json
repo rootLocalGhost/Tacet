@@ -1,0 +1,82 @@
+[
+  {
+    "id": "com.google.android.apps.tips",
+    "listCategory": "Google",
+    "description": "Pixel Tips interactive walkthroughs & feature guides.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Pixel"],
+    "sourceName": "Google Pixel Community"
+  },
+  {
+    "id": "com.google.android.apps.safetyhub",
+    "listCategory": "Google",
+    "description": "Personal Safety app (car crash detection, emergency sharing). Only remove if unwanted.",
+    "removalTier": "Expert",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Pixel", "Safety"],
+    "sourceName": "Google Pixel Community"
+  },
+  {
+    "id": "com.google.android.apps.turbo",
+    "listCategory": "Google",
+    "description": "Device Health Services (adaptive battery estimates & charging optimizations).",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Pixel", "Battery"],
+    "sourceName": "Google Pixel Community"
+  },
+  {
+    "id": "com.google.android.apps.wallpaper",
+    "listCategory": "Google",
+    "description": "Google Wallpapers & Styles picker.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Pixel", "Customization"],
+    "sourceName": "Google Pixel Community"
+  },
+  {
+    "id": "com.google.android.apps.recorder",
+    "listCategory": "Google",
+    "description": "Pixel Recorder with on-device transcription.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Pixel", "Media"],
+    "sourceName": "Google Pixel Community"
+  },
+  {
+    "id": "com.google.android.apps.diagnosticstool",
+    "listCategory": "Google",
+    "description": "Pixel Troubleshooting / Diagnostics tool.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Pixel", "Diagnostics"],
+    "sourceName": "Google Pixel Community"
+  },
+  {
+    "id": "com.google.android.as.oss",
+    "listCategory": "Google",
+    "description": "Private Compute Services supporting Android System Intelligence.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": ["com.google.android.as"],
+    "labels": ["Pixel", "AI"],
+    "sourceName": "Google Pixel Community"
+  },
+  {
+    "id": "com.google.android.apps.nexuslauncher",
+    "listCategory": "Google",
+    "description": "Pixel Launcher. Removing without a replacement launcher breaks home & recents.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Pixel", "Launcher", "Critical"],
+    "sourceName": "Google Pixel Community"
+  }
+]

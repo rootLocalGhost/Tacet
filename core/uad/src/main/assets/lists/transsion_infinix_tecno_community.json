@@ -1,0 +1,392 @@
+[
+  {
+    "id": "com.transsion.phoenix",
+    "listCategory": "Oem",
+    "description": "Phoenix Browser preinstalled on Infinix/Tecno/itel devices with ad push notifications.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Browser", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.carlcare",
+    "listCategory": "Oem",
+    "description": "Carlcare warranty & service portal app with background telemetry.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Telemetry"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.palmstore",
+    "listCategory": "Oem",
+    "description": "Palm Store alternative app marketplace on XOS and HiOS.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Store", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.appstore",
+    "listCategory": "Oem",
+    "description": "Transsion App Store / AHA App portal.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Store"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.aha.games",
+    "listCategory": "Oem",
+    "description": "AHA Games preinstalled game store & promotional game launcher.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Gaming", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.afmobi.boomplayer",
+    "listCategory": "Oem",
+    "description": "Boomplay preinstalled music streaming client.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Media"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.boomplay",
+    "listCategory": "Oem",
+    "description": "Boomplay partner stub on newer Transsion ROMs.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Media"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.vskit.video",
+    "listCategory": "Oem",
+    "description": "Vskit short-video social app preinstalled on XOS/HiOS.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Social"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.xshare",
+    "listCategory": "Oem",
+    "description": "XShare peer-to-peer file transfer app (replaceable with Quick Share).",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.hiparty",
+    "listCategory": "Oem",
+    "description": "HiParty synchronized local music party app.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Media"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.aivoiceassistant",
+    "listCategory": "Oem",
+    "description": "Folax / Ella AI Voice Assistant.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Assistant"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.ella",
+    "listCategory": "Oem",
+    "description": "Ella Assistant background voice trigger & companion.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Assistant"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.kolun.assistant",
+    "listCategory": "Oem",
+    "description": "Folax / Kolun AI assistant service.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Assistant"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.infinix.xclub",
+    "listCategory": "Oem",
+    "description": "Infinix XClub community forum & promo app.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Transsion", "Social"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.tecno.tspot",
+    "listCategory": "Oem",
+    "description": "Tecno Spot community forum app.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Tecno", "Transsion", "Social"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.wezone",
+    "listCategory": "Oem",
+    "description": "WeZone local multiplayer gaming hub.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Gaming"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.magazinelockscreen",
+    "listCategory": "Oem",
+    "description": "Magazine Lockscreen wallpaper & ad carousel on XOS/HiOS.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.magazineservice.xos",
+    "listCategory": "Oem",
+    "description": "XOS Magazine lockscreen feed service.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Transsion", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.magazineservice.hios",
+    "listCategory": "Oem",
+    "description": "HiOS Magazine lockscreen feed service.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Tecno", "Transsion", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.statisticalsales",
+    "listCategory": "Oem",
+    "description": "Transsion sales & activation analytics daemon.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Telemetry"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.iotservice",
+    "listCategory": "Oem",
+    "description": "Transsion background IoT & device sync telemetry service.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Telemetry"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.logservice",
+    "listCategory": "Oem",
+    "description": "Transsion background diagnostic log uploader.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Telemetry"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.dataservice",
+    "listCategory": "Oem",
+    "description": "Transsion background data analytics collector.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Telemetry"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.zahooc",
+    "listCategory": "Oem",
+    "description": "Transsion Zahooc promotional / news feed component.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.magicfont",
+    "listCategory": "Oem",
+    "description": "Hi Theme / XTheme downloadable fonts add-on.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Customization"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.magicshow",
+    "listCategory": "Oem",
+    "description": "XTheme / HiTheme online wallpaper & theme store.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Customization"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.themestore",
+    "listCategory": "Oem",
+    "description": "Transsion Theme Store (removing disables online theme downloads).",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Customization"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.compass",
+    "listCategory": "Oem",
+    "description": "Stock Transsion Compass utility app.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.notebook",
+    "listCategory": "Oem",
+    "description": "Stock Transsion Notepad app.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.health",
+    "listCategory": "Oem",
+    "description": "My Health fitness tracker preinstalled on XOS/HiOS.",
+    "removalTier": "Recommended",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.smartpanel",
+    "listCategory": "Oem",
+    "description": "XOS/HiOS edge Smart Panel sidebar overlay.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.batterylab",
+    "listCategory": "Oem",
+    "description": "Battery Lab / Marathon Power manager on XOS & HiOS. Removing may affect battery stats.",
+    "removalTier": "Expert",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Battery"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.applock",
+    "listCategory": "Oem",
+    "description": "System App Lock provider on XOS/HiOS.",
+    "removalTier": "Expert",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Security"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.thunderback",
+    "listCategory": "Oem",
+    "description": "XArena / Game Mode floating sidebar & performance overlay.",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Gaming"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.phonemaster",
+    "listCategory": "Oem",
+    "description": "Phone Master cleaner & booster (contains ads; check system permissions before removal).",
+    "removalTier": "Advanced",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "Ads"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.systemupdate",
+    "listCategory": "Oem",
+    "description": "Transsion OTA System Update client. Removing disables official firmware updates.",
+    "removalTier": "Expert",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Tecno", "Transsion", "OTA"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.XOSLauncher",
+    "listCategory": "Oem",
+    "description": "Default Infinix XOS Home Launcher. Removing breaks home & recents unless another launcher is set.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Infinix", "Transsion", "Launcher", "Critical"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.hilauncher",
+    "listCategory": "Oem",
+    "description": "Default Tecno HiOS Home Launcher. Removing breaks home & recents unless another launcher is set.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Tecno", "Transsion", "Launcher", "Critical"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  },
+  {
+    "id": "com.transsion.itel.launcher",
+    "listCategory": "Oem",
+    "description": "Default itel OS Home Launcher. Removing breaks home & recents unless another launcher is set.",
+    "removalTier": "Unsafe",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Transsion", "Launcher", "Critical"],
+    "sourceName": "Transsion (Infinix / Tecno / itel) Community"
+  }
+]

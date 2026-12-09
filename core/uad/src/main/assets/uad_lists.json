@@ -1,0 +1,330 @@
+{
+  "com.facebook.katana": {
+    "list": "Misc",
+    "description": "Facebook stub/preinstalled social client. Safe to remove if unused.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Stub", "Social"],
+    "removal": "Recommended"
+  },
+  "com.facebook.system": {
+    "list": "Misc",
+    "description": "Meta App Installer background service used for silent Facebook updates.",
+    "dependencies": [],
+    "neededBy": ["com.facebook.appmanager"],
+    "labels": ["Telemetry", "Installer"],
+    "removal": "Recommended"
+  },
+  "com.facebook.appmanager": {
+    "list": "Misc",
+    "description": "Meta App Manager preinstalled updater daemon.",
+    "dependencies": ["com.facebook.system"],
+    "neededBy": [],
+    "labels": ["Telemetry"],
+    "removal": "Recommended"
+  },
+  "com.facebook.services": {
+    "list": "Misc",
+    "description": "Meta background services for Facebook notifications and push sync.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Telemetry"],
+    "removal": "Recommended"
+  },
+  "com.google.android.apps.tachyon": {
+    "list": "Google",
+    "description": "Google Meet (formerly Duo) video calling app. Safe to remove if unused.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Communication"],
+    "removal": "Recommended"
+  },
+  "com.google.android.videos": {
+    "list": "Google",
+    "description": "Google TV / Play Movies & TV client.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Media"],
+    "removal": "Recommended"
+  },
+  "com.google.android.apps.youtube.music": {
+    "list": "Google",
+    "description": "YouTube Music streaming client.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Media"],
+    "removal": "Recommended"
+  },
+  "com.google.android.youtube": {
+    "list": "Google",
+    "description": "Official YouTube client. Safe to disable or remove if using alternatives.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Media"],
+    "removal": "Recommended"
+  },
+  "com.google.android.apps.magazines": {
+    "list": "Google",
+    "description": "Google News aggregator.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["News"],
+    "removal": "Recommended"
+  },
+  "com.google.android.apps.subscriptions.red": {
+    "list": "Google",
+    "description": "Google One cloud storage & backup manager.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Cloud"],
+    "removal": "Recommended"
+  },
+  "com.google.android.feedback": {
+    "list": "Google",
+    "description": "Google Market Feedback Agent for crash/bug reports.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Telemetry"],
+    "removal": "Recommended"
+  },
+  "com.google.android.printservice.recommendation": {
+    "list": "Google",
+    "description": "Print Service Recommendation Service for discovering network printers.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Printing"],
+    "removal": "Recommended"
+  },
+  "com.android.bips": {
+    "list": "Aosp",
+    "description": "Built-in Print Service (AOSP). Remove only if you never print from Android.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Printing"],
+    "removal": "Recommended"
+  },
+  "com.android.bookmarkprovider": {
+    "list": "Aosp",
+    "description": "Legacy AOSP browser bookmark provider.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Legacy"],
+    "removal": "Recommended"
+  },
+  "com.android.dreams.basic": {
+    "list": "Aosp",
+    "description": "Basic AOSP screensaver / daydream.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Screensaver"],
+    "removal": "Recommended"
+  },
+  "com.android.egg": {
+    "list": "Aosp",
+    "description": "Android version Easter Egg activity.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["EasterEgg"],
+    "removal": "Recommended"
+  },
+  "com.android.wallpaper.livepicker": {
+    "list": "Aosp",
+    "description": "Live Wallpaper Picker. Removing prevents selecting animated wallpapers.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Customization"],
+    "removal": "Advanced"
+  },
+  "com.google.android.as": {
+    "list": "Google",
+    "description": "Android System Intelligence (Live Caption, Smart Text Selection, Now Playing).",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["AI", "Pixel"],
+    "removal": "Advanced"
+  },
+  "com.google.android.googlequicksearchbox": {
+    "list": "Google",
+    "description": "Google App (Search, Assistant, Discover feed, Lens). Breaks Assistant & Pixel search bar.",
+    "dependencies": ["com.google.android.gms"],
+    "neededBy": [],
+    "labels": ["Search", "Assistant"],
+    "removal": "Advanced"
+  },
+  "com.google.android.apps.wellbeing": {
+    "list": "Google",
+    "description": "Digital Wellbeing usage tracker and app timers.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Tracking"],
+    "removal": "Recommended"
+  },
+  "com.samsung.android.bixby.agent": {
+    "list": "Oem",
+    "description": "Samsung Bixby Voice assistant.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "Assistant"],
+    "removal": "Recommended"
+  },
+  "com.samsung.android.game.gamehome": {
+    "list": "Oem",
+    "description": "Samsung Gaming Hub / Game Launcher.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung", "Gaming"],
+    "removal": "Recommended"
+  },
+  "com.samsung.android.app.tips": {
+    "list": "Oem",
+    "description": "Samsung Tips onboarding guide.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Samsung"],
+    "removal": "Recommended"
+  },
+  "com.miui.analytics": {
+    "list": "Oem",
+    "description": "Xiaomi MIUI telemetry & analytics daemon.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Telemetry"],
+    "removal": "Recommended"
+  },
+  "com.miui.msa.global": {
+    "list": "Oem",
+    "description": "MIUI System Ads (MSA) ad-serving component.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi", "Ads"],
+    "removal": "Recommended"
+  },
+  "com.xiaomi.joyose": {
+    "list": "Oem",
+    "description": "Xiaomi Joyose gaming/cloud control service. Removing may affect thermal throttling profiles.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Xiaomi"],
+    "removal": "Advanced"
+  },
+  "com.android.vending": {
+    "list": "Google",
+    "description": "Google Play Store. Removing breaks Play app installs, updates, and in-app licensing.",
+    "dependencies": ["com.google.android.gms", "com.google.android.gsf"],
+    "neededBy": [],
+    "labels": ["PlayStore"],
+    "removal": "Expert"
+  },
+  "com.google.android.gms": {
+    "list": "Google",
+    "description": "Google Play Services. Many third-party apps, push notifications (FCM), and location APIs fail without it.",
+    "dependencies": ["com.google.android.gsf"],
+    "neededBy": ["com.android.vending"],
+    "labels": ["CoreGMS"],
+    "removal": "Expert"
+  },
+  "com.google.android.gsf": {
+    "list": "Google",
+    "description": "Google Services Framework. Required by Google Play Services and Play Store.",
+    "dependencies": [],
+    "neededBy": ["com.google.android.gms", "com.android.vending"],
+    "labels": ["CoreGMS"],
+    "removal": "Expert"
+  },
+  "com.android.chrome": {
+    "list": "Google",
+    "description": "Google Chrome browser. On Android 10+, shares Trichrome WebView resources on some devices.",
+    "dependencies": ["com.google.android.trichromelibrary"],
+    "neededBy": [],
+    "labels": ["Browser"],
+    "removal": "Advanced"
+  },
+  "com.google.android.webview": {
+    "list": "Google",
+    "description": "Android System WebView. Critical for in-app web rendering; only remove if another WebView provider is active.",
+    "dependencies": ["com.google.android.trichromelibrary"],
+    "neededBy": ["com.android.settings"],
+    "labels": ["WebView", "Critical"],
+    "removal": "Unsafe"
+  },
+  "com.android.webview": {
+    "list": "Aosp",
+    "description": "AOSP System WebView provider. Removing without an active fallback crashes apps using WebView.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["WebView", "Critical"],
+    "removal": "Unsafe"
+  },
+  "com.google.android.trichromelibrary": {
+    "list": "Google",
+    "description": "Shared native library used by Chrome and Android System WebView. Removing breaks WebView rendering.",
+    "dependencies": [],
+    "neededBy": ["com.google.android.webview", "com.android.chrome"],
+    "labels": ["Trichrome", "Critical"],
+    "removal": "Unsafe"
+  },
+  "com.android.systemui": {
+    "list": "Aosp",
+    "description": "Android System UI (status bar, lock screen, notifications, recents). Removing causes immediate soft-brick/bootloop.",
+    "dependencies": ["android"],
+    "neededBy": [],
+    "labels": ["SystemUI", "BootloopRisk"],
+    "removal": "Unsafe"
+  },
+  "com.google.android.apps.nexuslauncher": {
+    "list": "Google",
+    "description": "Pixel Launcher. Removing without a replacement launcher installed prevents accessing the home screen and recents.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Launcher", "Critical"],
+    "removal": "Unsafe"
+  },
+  "com.google.android.inputmethod.latin": {
+    "list": "Google",
+    "description": "Gboard keyboard. Removing without another active IME leaves the device unable to type PINs or passwords.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["InputMethod", "Critical"],
+    "removal": "Expert"
+  },
+  "com.android.packageinstaller": {
+    "list": "Aosp",
+    "description": "AOSP Package Installer UI. Removing breaks APK installation and permission dialogs.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Installer", "Critical"],
+    "removal": "Unsafe"
+  },
+  "com.google.android.packageinstaller": {
+    "list": "Google",
+    "description": "Google Package Installer. Handles APK installs and runtime permission dialogs.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Installer", "Critical"],
+    "removal": "Unsafe"
+  },
+  "com.android.settings": {
+    "list": "Aosp",
+    "description": "Android System Settings app. Removing locks out system configuration and developer options.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Settings", "BootloopRisk"],
+    "removal": "Unsafe"
+  },
+  "com.android.providers.settings": {
+    "list": "Aosp",
+    "description": "System Settings storage provider. Removing causes instant bootloop.",
+    "dependencies": [],
+    "neededBy": ["com.android.systemui", "com.android.settings"],
+    "labels": ["Framework", "BootloopRisk"],
+    "removal": "Unsafe"
+  },
+  "com.android.shell": {
+    "list": "Aosp",
+    "description": "ADB / Shell user environment. Removing breaks ADB, Shizuku, and developer debugging.",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["Shell", "BootloopRisk"],
+    "removal": "Unsafe"
+  }
+}
