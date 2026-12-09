@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Tacet Material 3 Expressive Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F1417"/>
+      <stop offset="55%" stop-color="#171C1F"/>
+      <stop offset="100%" stop-color="#003544"/>
+    </linearGradient>
+    <radialGradient id="auraGrad" cx="0.22" cy="0.48" r="0.48">
+      <stop offset="0%" stop-color="#6ED2F5" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#C3C3EB" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0F1417" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#004D61"/>
+      <stop offset="100%" stop-color="#003544"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tonal Surface Background -->
+  <rect width="1200" height="440" rx="32" fill="url(#bgGrad)"/>
+  <rect width="1200" height="440" rx="32" fill="url(#auraGrad)"/>
+  <rect x="1.5" y="1.5" width="1197" height="437" rx="30.5" fill="none" stroke="#40484C" stroke-opacity="0.6" stroke-width="1.5"/>
+
+  <!-- Left: Tacet Expressive SoftBurst Emblem -->
+  <g transform="translate(88, 128)">
+    <!-- SoftBurst / Scalloped 8-lobe M3 Expressive Backdrop -->
+    <circle cx="84" cy="84" r="78" fill="url(#badgeGrad)" stroke="#6ED2F5" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="84" cy="84" r="66" fill="#004D61" fill-opacity="0.55"/>
+
+    <!-- Tacet Launcher Vector Geometry (scaled from 108x108 to 132x132 centered at 84,84) -->
+    <g transform="translate(18, 18) scale(1.222)">
+      <path d="M27.11,64.86 A29,29 0,0 1,64.86 27.11" fill="none" stroke="#6ED2F5" stroke-opacity="0.78" stroke-linecap="round" stroke-width="3.5"/>
+      <path d="M80.89,43.14 A29,29 0,0 1,43.14 80.89" fill="none" stroke="#6ED2F5" stroke-opacity="0.78" stroke-linecap="round" stroke-width="3.5"/>
+      <path d="M41,43 L41,57 M54,34 L54,44 M54,64 L54,74 M67,51 L67,65" fill="none" stroke="#B6EAFF" stroke-linecap="round" stroke-width="5.5"/>
+      <path d="M36,72 L72,36" fill="none" stroke="#C3C3EB" stroke-linecap="round" stroke-width="6.0"/>
+    </g>
+  </g>
+
+  <!-- Center: Brand Lockup & Version Pill -->
+  <g transform="translate(292, 134)">
+    <!-- Version Pill -->
+    <rect x="0" y="0" width="96" height="30" rx="15" fill="#004D61" stroke="#6ED2F5" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="48" y="20" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#B6EAFF" letter-spacing="0.6">v1.0.0</text>
+
+    <!-- M3 Expressive Tag -->
+    <rect x="108" y="0" width="188" height="30" rx="15" fill="#344A53"/>
+    <text x="202" y="20" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#CFE6F1" letter-spacing="0.4">Material 3 Expressive</text>
+
+    <!-- Title -->
+    <text x="0" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="68" font-weight="800" fill="#DFE3E6" letter-spacing="-1.5">Tacet</text>
+
+    <!-- Tagline -->
+    <text x="2" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="600" fill="#6ED2F5">Silence the bloat.</text>
+
+    <!-- Subtitle -->
+    <text x="2" y="170" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" fill="#C0C8CC">Rootless Android debloater powered by Shizuku &amp; UAD-ng.</text>
+  </g>
+
+  <!-- Right: Minimal Material 3 Expressive UI Preview Card -->
+  <g transform="translate(772, 68)">
+    <rect x="0" y="0" width="356" height="304" rx="28" fill="#1B2023" stroke="#40484C" stroke-width="1.2"/>
+
+    <!-- Top Search Pill -->
+    <rect x="20" y="22" width="316" height="42" rx="21" fill="#252B2E"/>
+    <circle cx="42" cy="43" r="6" fill="none" stroke="#C0C8CC" stroke-width="2"/>
+    <line x1="46.5" y1="47.5" x2="51" y2="52" stroke="#C0C8CC" stroke-width="2" stroke-linecap="round"/>
+    <text x="64" y="48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#8A9296">Search your enemy!</text>
+
+    <!-- Connected Filter Group -->
+    <rect x="20" y="78" width="96" height="32" rx="16" fill="#004D61"/>
+    <text x="68" y="99" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#B6EAFF">All (248)</text>
+    <rect x="120" y="78" width="112" height="32" rx="10" fill="#252B2E"/>
+    <text x="176" y="99" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#C0C8CC">Recommended</text>
+    <rect x="236" y="78" width="100" height="32" rx="16" fill="#252B2E"/>
+    <text x="286" y="99" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#C0C8CC">Frozen</text>
+
+    <!-- Selected Package Row (24dp morph) -->
+    <rect x="20" y="126" width="316" height="72" rx="22" fill="#004D61" stroke="#6ED2F5" stroke-width="1.8"/>
+    <rect x="34" y="142" width="40" height="40" rx="12" fill="#344A53"/>
+    <text x="86" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#B6EAFF">OEM Analytics Agent</text>
+    <text x="86" y="174" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#CFE6F1">com.oem.telemetry.agent</text>
+    <rect x="256" y="150" width="64" height="22" rx="11" fill="#6ED2F5"/>
+    <text x="288" y="165" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#003544">Safe</text>
+
+    <!-- Second Quiet Row -->
+    <rect x="20" y="208" width="316" height="58" rx="16" fill="#171C1F"/>
+    <rect x="34" y="219" width="36" height="36" rx="10" fill="#252B2E"/>
+    <text x="82" y="234" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#DFE3E6">System WebView</text>
+    <text x="82" y="250" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#8A9296">com.google.android.webview</text>
+    <rect x="256" y="226" width="64" height="22" rx="4" fill="#93000A" stroke="#FFB4AB" stroke-width="1"/>
+    <text x="288" y="241" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#FFDAD6">Unsafe</text>
+
+    <!-- Expressive Floating Toolbar Pill -->
+    <rect x="76" y="274" width="204" height="44" rx="22" fill="#004D61" stroke="#6ED2F5" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="104" cy="296" r="11" fill="#6ED2F5"/>
+    <text x="104" y="300" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#003544">1</text>
+    <circle cx="146" cy="296" r="14" fill="#303639"/>
+    <circle cx="186" cy="296" r="14" fill="none"/>
+    <rect x="220" y="278" width="52" height="36" rx="18" fill="#6ED2F5"/>
+  </g>
+</svg>
