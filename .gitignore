@@ -1,0 +1,40 @@
+# Gradle & Build Outputs
+.gradle/
+build/
+**/build/
+.kotlin/
+captures/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Local Configuration & Secrets
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+.env
+.env.*
+
+# IDE & Editor Files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Test, Coverage & Lint Reports
+**/test-results/
+**/reports/
+*.exec
+*.ec
+
+# OS Temp Files
+.DS_Store
+Thumbs.db
+desktop.ini
