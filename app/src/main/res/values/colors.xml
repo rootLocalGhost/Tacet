@@ -7,4 +7,12 @@
     <color name="tacet_logo_ring">#0083A1</color>
     <color name="tacet_logo_primary">#00677F</color>
     <color name="tacet_logo_secondary">#5A5B7E</color>
+
+    <!-- Static launcher icon palette (high-contrast Ocean-Obsidian & Luminous Cyan) -->
+    <color name="tacet_icon_bg_start">#09232E</color>
+    <color name="tacet_icon_bg_end">#004D61</color>
+    <color name="tacet_icon_bg_halo">#124254</color>
+    <color name="tacet_icon_ring">#38C6EC</color>
+    <color name="tacet_icon_primary">#B6EAFF</color>
+    <color name="tacet_icon_secondary">#E2E2FF</color>
 </resources>

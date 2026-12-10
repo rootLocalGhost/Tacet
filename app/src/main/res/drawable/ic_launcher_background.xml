@@ -5,20 +5,20 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Dynamic system tonal base -->
+    <!-- Deep Ocean-Obsidian base -->
     <path
-        android:fillColor="@color/tacet_logo_bg_start"
+        android:fillColor="@color/tacet_icon_bg_start"
         android:pathData="M0,0h108v108h-108z" />
 
-    <!-- Subtle dynamic secondary tonal wave -->
+    <!-- Rich Tacet teal tonal wave -->
     <path
-        android:fillAlpha="0.65"
-        android:fillColor="@color/tacet_logo_bg_end"
+        android:fillAlpha="0.72"
+        android:fillColor="@color/tacet_icon_bg_end"
         android:pathData="M0,108 L108,108 L108,28 C82,42 66,76 0,88 Z" />
 
-    <!-- Soft central tonal halo for depth -->
+    <!-- Subtle central tonal halo for depth -->
     <path
-        android:fillAlpha="0.32"
-        android:fillColor="@color/tacet_splash_background"
-        android:pathData="M54,54m-33,0a33,33 0,1 1,66 0a33,33 0,1 1,-66 0" />
+        android:fillAlpha="0.45"
+        android:fillColor="@color/tacet_icon_bg_halo"
+        android:pathData="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
 </vector>
