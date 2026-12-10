@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
@@ -42,6 +43,7 @@ fun ExpressiveFloatingToolbar(
     onFreezeSelected: () -> Unit,
     onUninstallSelected: () -> Unit,
     onExportPreset: () -> Unit,
+    onSelectAll: () -> Unit,
     onClearSelection: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -107,6 +109,16 @@ fun ExpressiveFloatingToolbar(
                             imageVector = Icons.Rounded.AcUnit,
                             contentDescription = "Freeze selected packages",
                             modifier = Modifier.size(20.dp),
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onSelectAll,
+                        shapes = IconButtonDefaults.shapes(),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.SelectAll,
+                            contentDescription = "Select or deselect all filtered packages",
                         )
                     }
 

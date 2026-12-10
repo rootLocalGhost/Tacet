@@ -1,5 +1,6 @@
 package dev.tacet.debloater.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -14,10 +15,11 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -39,27 +41,27 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -68,16 +70,24 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.FrameRateCategory
 import androidx.compose.ui.Modifier
@@ -98,6 +108,7 @@ import coil3.compose.AsyncImage
 import dev.tacet.debloater.core.shizuku.model.PackageActionType
 import dev.tacet.debloater.core.uad.model.DebloatPackageItem
 import dev.tacet.debloater.core.uad.model.PackageFilterTab
+import dev.tacet.debloater.core.uad.model.PackageSortOrder
 import dev.tacet.debloater.core.uad.model.RemovalTier
 import dev.tacet.debloater.core.uad.model.UadSyncState
 import dev.tacet.debloater.ui.components.ConnectedFilterBar
@@ -113,17 +124,19 @@ import dev.tacet.debloater.ui.viewmodel.DebloaterUiState
 
 private val IdlePackageRowShape = RoundedCornerShape(16.dp)
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun PackageListScreen(
     state: DebloaterUiState,
     onSearchQueryChanged: (String) -> Unit,
     onFilterTabSelected: (PackageFilterTab) -> Unit,
     onRiskFilterSelected: (RemovalTier?) -> Unit,
+    onSortOrderSelected: (PackageSortOrder) -> Unit,
     onToggleShowSystemOnly: () -> Unit,
     onToggleShowUninstalledOrDisabled: () -> Unit,
     onToggleShowUncategorized: () -> Unit,
     onTogglePackageSelection: (String) -> Unit,
+    onSelectAllFiltered: () -> Unit,
     onClearSelection: () -> Unit,
     onInspectPackage: (DebloatPackageItem) -> Unit,
     onDismissInspectPackage: () -> Unit,
@@ -140,6 +153,11 @@ fun PackageListScreen(
     modifier: Modifier = Modifier,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    var showFilterSheet by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = state.selectedPackages.isNotEmpty()) {
+        onClearSelection()
+    }
 
     Box(modifier = modifier.fillMaxSize()) {
         Scaffold(
@@ -208,138 +226,100 @@ fun PackageListScreen(
                         LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
 
-                    // M3 Expressive Tonal Search Pill
-                    TextField(
-                        value = state.searchQuery,
-                        onValueChange = onSearchQueryChanged,
-                        placeholder = { Text("Search your enemy!") },
-                        leadingIcon = {
-                            Icon(Icons.Rounded.Search, contentDescription = null)
-                        },
-                        trailingIcon = {
-                            if (state.searchQuery.isNotEmpty()) {
-                                IconButton(
-                                    onClick = { onSearchQueryChanged("") },
-                                    shapes = IconButtonDefaults.shapes(),
-                                ) {
-                                    Icon(Icons.Rounded.Clear, contentDescription = "Clear search")
-                                }
-                            }
-                        },
-                        singleLine = true,
-                        shape = CircleShape,
-                        colors = TextFieldDefaults.colors(
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            focusedIndicatorColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent,
-                            disabledIndicatorColor = Color.Transparent,
-                        ),
+                    // M3 Expressive Tonal Search Pill + Filter & Sort Trigger
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 6.dp),
-                    )
-
-                // M3 Expressive Connected Button Group filter tabs
-                ConnectedFilterBar(
-                    selectedTab = state.selectedTab,
-                    tabCounts = state.tabCounts,
-                    onTabSelected = onFilterTabSelected,
-                    modifier = Modifier.padding(vertical = 6.dp),
-                )
-
-                // Persistent Filter Toggles & Risk Tier Chips
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    FilterChip(
-                        selected = state.showSystemOnly,
-                        onClick = onToggleShowSystemOnly,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Rounded.FilterList,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                        label = { Text("System Only") },
-                    )
-
-                    FilterChip(
-                        selected = state.showUninstalledOrDisabled,
-                        onClick = onToggleShowUninstalledOrDisabled,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = if (state.showUninstalledOrDisabled) {
-                                    Icons.Rounded.Visibility
-                                } else {
-                                    Icons.Rounded.VisibilityOff
-                                },
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                        label = { Text("Uninstalled / Disabled") },
-                    )
-
-                    FilterChip(
-                        selected = state.showUncategorized,
-                        onClick = onToggleShowUncategorized,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = if (state.showUncategorized) {
-                                    Icons.Rounded.Visibility
-                                } else {
-                                    Icons.Rounded.VisibilityOff
-                                },
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                        label = { Text("Unclassified (${state.unclassifiedCount})") },
-                    )
-
-                    listOf(
-                        RemovalTier.RECOMMENDED,
-                        RemovalTier.ADVANCED,
-                        RemovalTier.EXPERT,
-                        RemovalTier.UNSAFE,
-                    ).forEach { tier ->
-                        FilterChip(
-                            selected = state.selectedRiskFilter == tier,
-                            onClick = { onRiskFilterSelected(tier) },
-                            label = { Text(tier.label) },
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        TextField(
+                            value = state.searchQuery,
+                            onValueChange = onSearchQueryChanged,
+                            placeholder = { Text("Search apps or package IDs…") },
+                            leadingIcon = {
+                                Icon(Icons.Rounded.Search, contentDescription = null)
+                            },
+                            trailingIcon = {
+                                if (state.searchQuery.isNotEmpty()) {
+                                    IconButton(
+                                        onClick = { onSearchQueryChanged("") },
+                                        shapes = IconButtonDefaults.shapes(),
+                                    ) {
+                                        Icon(Icons.Rounded.Clear, contentDescription = "Clear search")
+                                    }
+                                }
+                            },
+                            singleLine = true,
+                            shape = CircleShape,
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                                disabledIndicatorColor = Color.Transparent,
+                            ),
+                            modifier = Modifier.weight(1f),
                         )
-                    }
-                }
 
-                val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .preferredFrameRate(FrameRateCategory.High),
-                    contentPadding = PaddingValues(
-                        start = 16.dp,
-                        end = 16.dp,
-                        top = 6.dp,
-                        bottom = navBarBottom + if (state.selectedPackages.isNotEmpty()) 112.dp else 24.dp,
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    item(key = "shizuku_recovery_banner", contentType = "banner") {
-                        ShizukuRecoveryBanner(
-                            status = state.privilegeStatus,
-                            onRequestPermission = onRequestShizukuPermission,
-                            onRefreshStatus = onRefresh,
-                            onOpenSetup = onOpenSetup,
-                            modifier = Modifier.padding(bottom = 4.dp),
-                        )
+                        BadgedBox(
+                            badge = {
+                                if (state.activeFilterCount > 0) {
+                                    Badge(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                                    ) {
+                                        Text(state.activeFilterCount.toString())
+                                    }
+                                }
+                            },
+                        ) {
+                            FilledTonalIconButton(
+                                onClick = { showFilterSheet = true },
+                                shapes = IconButtonDefaults.shapes(),
+                                modifier = Modifier.size(52.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Tune,
+                                    contentDescription = "Filter and sort packages",
+                                )
+                            }
+                        }
                     }
+
+                    // M3 Expressive Connected Button Group filter tabs
+                    ConnectedFilterBar(
+                        selectedTab = state.selectedTab,
+                        tabCounts = state.tabCounts,
+                        onTabSelected = onFilterTabSelected,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 6.dp),
+                    )
+
+                    val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .preferredFrameRate(FrameRateCategory.High),
+                        contentPadding = PaddingValues(
+                            start = 16.dp,
+                            end = 16.dp,
+                            top = 4.dp,
+                            bottom = navBarBottom + if (state.selectedPackages.isNotEmpty()) 112.dp else 24.dp,
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        if (!state.privilegeStatus.isOperational) {
+                            item(key = "shizuku_recovery_banner", contentType = "banner") {
+                                ShizukuRecoveryBanner(
+                                    status = state.privilegeStatus,
+                                    onRequestPermission = onRequestShizukuPermission,
+                                    onRefreshStatus = onRefresh,
+                                    onOpenSetup = onOpenSetup,
+                                    modifier = Modifier.padding(bottom = 4.dp),
+                                )
+                            }
+                        }
 
                     if (state.isLoading && state.packages.isEmpty()) {
                         item(key = "loading_indicator", contentType = "loading") {
@@ -419,12 +399,25 @@ fun PackageListScreen(
             onFreezeSelected = { onRequestBatchAction(PackageActionType.DISABLE_FREEZE) },
             onUninstallSelected = { onRequestBatchAction(PackageActionType.UNINSTALL_USER_0) },
             onExportPreset = onExportSelectedPreset,
+            onSelectAll = onSelectAllFiltered,
             onClearSelection = onClearSelection,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .imePadding()
                 .padding(bottom = 16.dp),
+        )
+    }
+
+    if (showFilterSheet) {
+        FilterAndSortSheet(
+            state = state,
+            onRiskFilterSelected = onRiskFilterSelected,
+            onSortOrderSelected = onSortOrderSelected,
+            onToggleShowSystemOnly = onToggleShowSystemOnly,
+            onToggleShowUninstalledOrDisabled = onToggleShowUninstalledOrDisabled,
+            onToggleShowUncategorized = onToggleShowUncategorized,
+            onDismiss = { showFilterSheet = false },
         )
     }
 
@@ -533,13 +526,6 @@ private fun PackageRowItem(
                 PackageRowDetails(
                     item = item,
                     modifier = Modifier.weight(1f),
-                )
-
-                Icon(
-                    imageVector = Icons.Rounded.ChevronRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
-                    modifier = Modifier.size(20.dp),
                 )
             }
         } else {
@@ -774,6 +760,164 @@ private fun StatusTag(text: String) {
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun FilterAndSortSheet(
+    state: DebloaterUiState,
+    onRiskFilterSelected: (RemovalTier?) -> Unit,
+    onSortOrderSelected: (PackageSortOrder) -> Unit,
+    onToggleShowSystemOnly: () -> Unit,
+    onToggleShowUninstalledOrDisabled: () -> Unit,
+    onToggleShowUncategorized: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "Filter & Sort",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                if (state.activeFilterCount > 0) {
+                    TextButton(
+                        onClick = {
+                            if (state.selectedRiskFilter != null) onRiskFilterSelected(null)
+                            if (state.sortOrder != PackageSortOrder.RISK_TIER) onSortOrderSelected(PackageSortOrder.RISK_TIER)
+                            if (!state.showSystemOnly) onToggleShowSystemOnly()
+                            if (!state.showUninstalledOrDisabled) onToggleShowUninstalledOrDisabled()
+                            if (state.showUncategorized) onToggleShowUncategorized()
+                        },
+                    ) {
+                        Text("Reset")
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = "Sort by",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    PackageSortOrder.entries.forEach { order ->
+                        FilterChip(
+                            selected = state.sortOrder == order,
+                            onClick = { onSortOrderSelected(order) },
+                            label = { Text(order.label) },
+                        )
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = "Risk tier",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(
+                        RemovalTier.RECOMMENDED,
+                        RemovalTier.ADVANCED,
+                        RemovalTier.EXPERT,
+                        RemovalTier.UNSAFE,
+                        RemovalTier.UNKNOWN,
+                    ).forEach { tier ->
+                        FilterChip(
+                            selected = state.selectedRiskFilter == tier,
+                            onClick = { onRiskFilterSelected(tier) },
+                            label = { Text(tier.label) },
+                        )
+                    }
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                FilterToggleRow(
+                    title = "System apps only",
+                    subtitle = "Hide user-installed third-party apps",
+                    checked = state.showSystemOnly,
+                    onCheckedChange = { onToggleShowSystemOnly() },
+                )
+                FilterToggleRow(
+                    title = "Show uninstalled / frozen",
+                    subtitle = "Include packages already disabled or removed for User 0",
+                    checked = state.showUninstalledOrDisabled,
+                    onCheckedChange = { onToggleShowUninstalledOrDisabled() },
+                )
+                FilterToggleRow(
+                    title = "Show unclassified (${state.unclassifiedCount})",
+                    subtitle = "Include packages not matched by any enabled definition list",
+                    checked = state.showUncategorized,
+                    onCheckedChange = { onToggleShowUncategorized() },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FilterToggleRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onCheckedChange(!checked) }
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
         )
     }
 }

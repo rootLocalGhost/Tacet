@@ -352,6 +352,22 @@ fun PackageDetailSheet(
                 }
             }
 
+            if (!isPrivilegedReady) {
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                ) {
+                    Text(
+                        text = "Read-only mode: connect Shizuku in Setup or Settings to freeze or uninstall this package.",
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                    )
+                }
+            }
+
             // Action Buttons (lower emphasis on left, higher emphasis on right)
             Row(
                 modifier = Modifier.fillMaxWidth(),
