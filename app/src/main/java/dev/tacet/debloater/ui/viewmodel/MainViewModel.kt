@@ -67,9 +67,9 @@ data class DebloaterUiState(
     val activeFilterCount: Int
         get() = listOf(
             selectedRiskFilter != null,
-            !showSystemOnly,
+            showSystemOnly,
             !showUninstalledOrDisabled,
-            showUncategorized,
+            !showUncategorized,
             sortOrder != PackageSortOrder.RISK_TIER,
         ).count { it }
 }

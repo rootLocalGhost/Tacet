@@ -41,7 +41,7 @@ class UserPreferencesRepository @Inject constructor(
     }
 
     val showSystemOnly: Flow<Boolean> = context.tacetDataStore.data.map { prefs ->
-        prefs[Keys.SHOW_SYSTEM_ONLY] ?: true
+        prefs[Keys.SHOW_SYSTEM_ONLY] ?: false
     }
 
     val showUninstalledOrDisabled: Flow<Boolean> = context.tacetDataStore.data.map { prefs ->
@@ -49,7 +49,7 @@ class UserPreferencesRepository @Inject constructor(
     }
 
     val showUncategorized: Flow<Boolean> = context.tacetDataStore.data.map { prefs ->
-        prefs[Keys.SHOW_UNCATEGORIZED] ?: false
+        prefs[Keys.SHOW_UNCATEGORIZED] ?: true
     }
 
     val onboardingCompleted: Flow<Boolean> = context.tacetDataStore.data.map { prefs ->

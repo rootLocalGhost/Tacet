@@ -55,9 +55,9 @@ data class FilterState(
     val selectedTab: PackageFilterTab = PackageFilterTab.ALL,
     val selectedRiskFilter: RemovalTier? = null,
     val sortOrder: PackageSortOrder = PackageSortOrder.RISK_TIER,
-    val showSystemOnly: Boolean = true,
+    val showSystemOnly: Boolean = false,
     val showUninstalledOrDisabled: Boolean = true,
-    val showUncategorized: Boolean = false,
+    val showUncategorized: Boolean = true,
 )
 
 @Serializable

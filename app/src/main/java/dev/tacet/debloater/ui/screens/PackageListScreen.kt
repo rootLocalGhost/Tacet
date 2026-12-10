@@ -237,7 +237,7 @@ fun PackageListScreen(
                         TextField(
                             value = state.searchQuery,
                             onValueChange = onSearchQueryChanged,
-                            placeholder = { Text("Search apps or package IDs…") },
+                            placeholder = { Text("Search...!") },
                             leadingIcon = {
                                 Icon(Icons.Rounded.Search, contentDescription = null)
                             },
@@ -806,9 +806,9 @@ private fun FilterAndSortSheet(
                         onClick = {
                             if (state.selectedRiskFilter != null) onRiskFilterSelected(null)
                             if (state.sortOrder != PackageSortOrder.RISK_TIER) onSortOrderSelected(PackageSortOrder.RISK_TIER)
-                            if (!state.showSystemOnly) onToggleShowSystemOnly()
+                            if (state.showSystemOnly) onToggleShowSystemOnly()
                             if (!state.showUninstalledOrDisabled) onToggleShowUninstalledOrDisabled()
-                            if (state.showUncategorized) onToggleShowUncategorized()
+                            if (!state.showUncategorized) onToggleShowUncategorized()
                         },
                     ) {
                         Text("Reset")
