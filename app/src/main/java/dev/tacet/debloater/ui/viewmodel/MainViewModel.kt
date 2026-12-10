@@ -14,13 +14,19 @@ import dev.tacet.debloater.core.uad.model.DebloatPackageItem
 import dev.tacet.debloater.core.uad.model.DebloatPresetProfile
 import dev.tacet.debloater.core.uad.model.FilterState
 import dev.tacet.debloater.core.uad.model.PackageFilterTab
+import dev.tacet.debloater.core.uad.model.PackageSortOrder
 import dev.tacet.debloater.core.uad.model.RemovalTier
 import dev.tacet.debloater.core.uad.model.UadSyncState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -46,15 +52,26 @@ data class DebloaterUiState(
     val selectedPackages: Set<String> = emptySet(),
     val inspectedPackage: DebloatPackageItem? = null,
     val inspectedGuardrail: DependencyGuardrailReport? = null,
+    val inspectedPermissionCount: Int? = null,
     val isInspectingDependencies: Boolean = false,
     val pendingConfirmation: PendingDestructiveConfirmation? = null,
 ) {
     val searchQuery: String get() = filterState.searchQuery
     val selectedTab: PackageFilterTab get() = filterState.selectedTab
     val selectedRiskFilter: RemovalTier? get() = filterState.selectedRiskFilter
+    val sortOrder: PackageSortOrder get() = filterState.sortOrder
     val showSystemOnly: Boolean get() = filterState.showSystemOnly
     val showUninstalledOrDisabled: Boolean get() = filterState.showUninstalledOrDisabled
     val showUncategorized: Boolean get() = filterState.showUncategorized
+
+    val activeFilterCount: Int
+        get() = listOf(
+            selectedRiskFilter != null,
+            !showSystemOnly,
+            !showUninstalledOrDisabled,
+            showUncategorized,
+            sortOrder != PackageSortOrder.RISK_TIER,
+        ).count { it }
 }
 
 sealed interface DebloaterEvent {
@@ -76,6 +93,7 @@ private data class SheetAndSelectionInputs(
     val syncState: UadSyncState,
     val inspectedPackageName: String?,
     val inspectedGuardrail: DependencyGuardrailReport?,
+    val inspectedPermissionCount: Int?,
     val isInspectingDependencies: Boolean,
     val pendingConfirmation: PendingDestructiveConfirmation?,
     val selectedPackages: Set<String>,
@@ -91,6 +109,7 @@ class MainViewModel @Inject constructor(
     private val searchQuery = MutableStateFlow("")
     private val selectedTab = MutableStateFlow(PackageFilterTab.ALL)
     private val selectedRiskFilter = MutableStateFlow<RemovalTier?>(null)
+    private val sortOrder = MutableStateFlow(PackageSortOrder.RISK_TIER)
     private val selectedPackages = MutableStateFlow<Set<String>>(emptySet())
 
     private val isLoading = MutableStateFlow(true)
@@ -98,29 +117,37 @@ class MainViewModel @Inject constructor(
     private val syncState = MutableStateFlow(UadSyncState.IDLE)
     private val inspectedPackageName = MutableStateFlow<String?>(null)
     private val inspectedGuardrail = MutableStateFlow<DependencyGuardrailReport?>(null)
+    private val inspectedPermissionCount = MutableStateFlow<Int?>(null)
     private val isInspectingDependencies = MutableStateFlow(false)
     private val pendingConfirmation = MutableStateFlow<PendingDestructiveConfirmation?>(null)
+
+    private var inspectJob: Job? = null
 
     private val _events = Channel<DebloaterEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    @OptIn(FlowPreview::class)
     private val filterStateFlow = combine(
-        searchQuery,
+        searchQuery.debounce(150),
         selectedTab,
         selectedRiskFilter,
-        preferencesRepository.showSystemOnly,
+        sortOrder,
         combine(
+            preferencesRepository.showSystemOnly,
             preferencesRepository.showUninstalledOrDisabled,
             preferencesRepository.showUncategorized,
-        ) { showUninstalled, showUncategorized -> showUninstalled to showUncategorized },
-    ) { query, tab, risk, systemOnly, toggles ->
+        ) { systemOnly, showUninstalled, showUncategorized ->
+            Triple(systemOnly, showUninstalled, showUncategorized)
+        },
+    ) { query, tab, risk, sort, toggles ->
         FilterState(
             searchQuery = query,
             selectedTab = tab,
             selectedRiskFilter = risk,
-            showSystemOnly = systemOnly,
-            showUninstalledOrDisabled = toggles.first,
-            showUncategorized = toggles.second,
+            sortOrder = sort,
+            showSystemOnly = toggles.first,
+            showUninstalledOrDisabled = toggles.second,
+            showUncategorized = toggles.third,
         )
     }
 
@@ -134,10 +161,13 @@ class MainViewModel @Inject constructor(
         Triple(Triple(loading, busy, sync), pkgName, guardrail)
     }.combine(
         combine(
+            inspectedPermissionCount,
             isInspectingDependencies,
             pendingConfirmation,
             selectedPackages,
-        ) { inspecting, pending, selected -> Triple(inspecting, pending, selected) },
+        ) { permCount, inspecting, pending, selected ->
+            Pair(permCount to inspecting, pending to selected)
+        },
     ) { left, right ->
         SheetAndSelectionInputs(
             isLoading = left.first.first,
@@ -145,9 +175,10 @@ class MainViewModel @Inject constructor(
             syncState = left.first.third,
             inspectedPackageName = left.second,
             inspectedGuardrail = left.third,
-            isInspectingDependencies = right.first,
-            pendingConfirmation = right.second,
-            selectedPackages = right.third,
+            inspectedPermissionCount = right.first.first,
+            isInspectingDependencies = right.first.second,
+            pendingConfirmation = right.second.first,
+            selectedPackages = right.second.second,
         )
     }
 
@@ -220,12 +251,25 @@ class MainViewModel @Inject constructor(
                 item.classifiedBySourceName.lowercase().contains(q)
             matchesTab && matchesTier && matchesQuery
         }.sortedWith(
-            compareBy<DebloatPackageItem> { it.removalTier.sortPriority }
-                .thenBy { it.appLabel.lowercase() },
+            when (filters.sortOrder) {
+                PackageSortOrder.RISK_TIER ->
+                    compareBy<DebloatPackageItem> { it.removalTier.sortPriority }
+                        .thenBy { it.appLabel.lowercase() }
+
+                PackageSortOrder.APP_NAME ->
+                    compareBy<DebloatPackageItem> { it.appLabel.lowercase() }
+                        .thenBy { it.packageName }
+
+                PackageSortOrder.PACKAGE_NAME ->
+                    compareBy { it.packageName }
+            },
         )
 
         val resolvedInspected = sheet.inspectedPackageName?.let { name ->
-            allPackages.firstOrNull { it.packageName == name }
+            allPackages.firstOrNull { it.packageName == name }?.let { pkg ->
+                val perms = sheet.inspectedPermissionCount
+                if (perms != null) pkg.copy(requestedPermissionsCount = perms) else pkg
+            }
         }
 
         DebloaterUiState(
@@ -242,10 +286,11 @@ class MainViewModel @Inject constructor(
             selectedPackages = sheet.selectedPackages,
             inspectedPackage = resolvedInspected,
             inspectedGuardrail = sheet.inspectedGuardrail,
+            inspectedPermissionCount = sheet.inspectedPermissionCount,
             isInspectingDependencies = sheet.isInspectingDependencies,
             pendingConfirmation = sheet.pendingConfirmation,
         )
-    }.stateIn(
+    }.flowOn(Dispatchers.Default).stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = DebloaterUiState(),
@@ -261,25 +306,6 @@ class MainViewModel @Inject constructor(
             isLoading.value = true
             packageRepository.initializeOfflineRulesAndPackages()
             isLoading.value = false
-
-            // Auto-sync full remote UAD-ng rules & stale sources in background without blocking UI
-            syncState.value = UadSyncState.SYNCING
-            packageRepository.syncStaleRemoteSources()
-                .onSuccess { syncedCount ->
-                    syncState.value = if (syncedCount > 0) UadSyncState.SUCCESS else UadSyncState.IDLE
-                    if (syncedCount > 0) {
-                        _events.send(
-                            DebloaterEvent.ShowMessage(
-                                title = "Debloat Lists Synced",
-                                message = "Loaded $syncedCount rules from active remote sources.",
-                            ),
-                        )
-                    }
-                }
-                .onFailure {
-                    // Stay silently on offline cache when offline
-                    syncState.value = UadSyncState.IDLE
-                }
         }
     }
 
@@ -293,6 +319,21 @@ class MainViewModel @Inject constructor(
 
     fun onRiskFilterSelected(tier: RemovalTier?) {
         selectedRiskFilter.value = if (selectedRiskFilter.value == tier) null else tier
+    }
+
+    fun onSortOrderSelected(order: PackageSortOrder) {
+        sortOrder.value = order
+    }
+
+    fun onSelectAllFiltered() {
+        val visibleNames = uiState.value.packages.map { it.packageName }.toSet()
+        if (visibleNames.isEmpty()) return
+        val current = selectedPackages.value
+        selectedPackages.value = if (visibleNames.all { it in current }) {
+            current - visibleNames
+        } else {
+            current + visibleNames
+        }
     }
 
     fun onToggleShowSystemOnly() {
@@ -375,10 +416,16 @@ class MainViewModel @Inject constructor(
     }
 
     fun onInspectPackage(item: DebloatPackageItem) {
+        inspectJob?.cancel()
         inspectedPackageName.value = item.packageName
         inspectedGuardrail.value = null
-        viewModelScope.launch {
+        inspectedPermissionCount.value = null
+        inspectJob = viewModelScope.launch {
             isInspectingDependencies.value = true
+            val permCount = packageRepository.getRequestedPermissionsCount(item.packageName)
+            if (inspectedPackageName.value == item.packageName) {
+                inspectedPermissionCount.value = permCount
+            }
             val report = packageRepository.inspectDependencies(item)
             if (inspectedPackageName.value == item.packageName) {
                 inspectedGuardrail.value = report
@@ -388,8 +435,11 @@ class MainViewModel @Inject constructor(
     }
 
     fun onDismissInspectPackage() {
+        inspectJob?.cancel()
+        inspectJob = null
         inspectedPackageName.value = null
         inspectedGuardrail.value = null
+        inspectedPermissionCount.value = null
         isInspectingDependencies.value = false
     }
 
@@ -453,25 +503,36 @@ class MainViewModel @Inject constructor(
         val targets = uiState.value.packages.filter { it.packageName in selectedNames }
         if (targets.isEmpty()) return
 
-        val hasHighRisk = targets.any {
-            it.removalTier == RemovalTier.UNSAFE ||
-                it.removalTier == RemovalTier.EXPERT ||
-                it.removalTier == RemovalTier.UNKNOWN
-        }
+        viewModelScope.launch {
+            isBusyAction.value = true
+            var elevatedReport: DependencyGuardrailReport? = null
+            for (target in targets) {
+                val report = packageRepository.inspectDependencies(target)
+                if (report.requiresElevatedConfirmation) {
+                    elevatedReport = report
+                    break
+                }
+            }
+            isBusyAction.value = false
 
-        if (hasHighRisk) {
-            viewModelScope.launch {
-                val primaryHighRisk = targets.firstOrNull { it.removalTier == RemovalTier.UNSAFE }
+            val hasHighRisk = targets.any {
+                it.removalTier == RemovalTier.UNSAFE ||
+                    it.removalTier == RemovalTier.EXPERT ||
+                    it.removalTier == RemovalTier.UNKNOWN
+            }
+
+            if (hasHighRisk || elevatedReport != null) {
+                val fallbackTarget = targets.firstOrNull { it.removalTier == RemovalTier.UNSAFE }
                     ?: targets.first()
-                val report = packageRepository.inspectDependencies(primaryHighRisk)
+                val finalReport = elevatedReport ?: packageRepository.inspectDependencies(fallbackTarget)
                 pendingConfirmation.value = PendingDestructiveConfirmation(
                     packages = targets,
                     action = action,
-                    guardrailReport = report,
+                    guardrailReport = finalReport,
                 )
+            } else {
+                executeBatch(targets, action)
             }
-        } else {
-            executeBatch(targets, action)
         }
     }
 
