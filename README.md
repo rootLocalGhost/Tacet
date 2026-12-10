@@ -6,7 +6,7 @@
 
 **Silence the bloat.** A rootless, offline-first Android debloater and package manager built with Jetpack Compose and **Material 3 Expressive**.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-00677F?style=for-the-badge&labelColor=0F1417)](https://github.com/tacet-app/tacet/releases)
+[![Version](https://img.shields.io/badge/version-1.5.0-00677F?style=for-the-badge&labelColor=0F1417)](https://github.com/tacet-app/tacet/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-4C626B?style=for-the-badge&labelColor=0F1417)](LICENSE)
 [![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-5A5B7E?style=for-the-badge&labelColor=0F1417)](app/build.gradle.kts)
 [![Design](https://img.shields.io/badge/Material%203-Expressive-6ED2F5?style=for-the-badge&labelColor=0F1417)](https://m3.material.io/)
