@@ -30,8 +30,7 @@ class ShizukuExecutor @Inject constructor(
     suspend fun loadInstalledPackages(): List<InstalledPackageRaw> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
         val allFlag = PackageManager.MATCH_UNINSTALLED_PACKAGES or
-            PackageManager.MATCH_DISABLED_COMPONENTS or
-            PackageManager.GET_PERMISSIONS
+            PackageManager.MATCH_DISABLED_COMPONENTS
 
         val packageInfos: List<PackageInfo> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(allFlag.toLong()))
@@ -76,7 +75,7 @@ class ShizukuExecutor @Inject constructor(
                 apkPath = appInfo.sourceDir.orEmpty(),
                 targetSdk = appInfo.targetSdkVersion,
                 minSdk = appInfo.minSdkVersion,
-                requestedPermissionsCount = info.requestedPermissions?.size ?: 0,
+                requestedPermissionsCount = 0,
             )
         }.sortedWith(compareBy<InstalledPackageRaw> { it.appLabel.lowercase() }.thenBy { it.packageName })
     }
@@ -224,5 +223,20 @@ class ShizukuExecutor @Inject constructor(
             listOf("dumpsys", "package", packageName),
         )
         return if (result.isSuccess) result.stdout else result.stderr
+    }
+
+    suspend fun getRequestedPermissionsCount(packageName: String): Int = withContext(Dispatchers.IO) {
+        if (!isValidPackageName(packageName)) return@withContext 0
+        runCatching {
+            val pm = context.packageManager
+            val flags = PackageManager.MATCH_UNINSTALLED_PACKAGES or PackageManager.GET_PERMISSIONS
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(flags.toLong()))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getPackageInfo(packageName, flags)
+            }
+            info.requestedPermissions?.size ?: 0
+        }.getOrDefault(0)
     }
 }

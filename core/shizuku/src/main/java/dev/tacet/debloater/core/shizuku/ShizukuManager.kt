@@ -174,15 +174,19 @@ class ShizukuManager @Inject constructor(
 
     suspend fun executePrivilegedCommand(command: List<String>): CommandResult =
         withContext(Dispatchers.IO) {
-            val status = refreshStatus()
+            val current = _privilegeStatus.value
+            val status = if (current.isOperational) current else refreshStatus()
             when (status) {
                 is PrivilegeStatus.ShizukuReady -> {
                     val service = ensureShellServiceBound()
-                        ?: return@withContext CommandResult(
-                            exitCode = -1,
-                            stdout = "",
-                            stderr = "Failed to bind Shizuku shell service",
-                        )
+                        ?: run {
+                            refreshStatus()
+                            return@withContext CommandResult(
+                                exitCode = -1,
+                                stdout = "",
+                                stderr = "Failed to bind Shizuku shell service",
+                            )
+                        }
                     runCatching {
                         val result = service.exec(command.toTypedArray())
                         CommandResult(
@@ -192,6 +196,7 @@ class ShizukuManager @Inject constructor(
                         )
                     }.getOrElse { error ->
                         shellService = null
+                        refreshStatus()
                         CommandResult(
                             exitCode = -1,
                             stdout = "",
@@ -221,13 +226,18 @@ class ShizukuManager @Inject constructor(
         }
         val deferred = CompletableDeferred<IShellUserService?>()
         pendingConnection = deferred
-        runCatching {
-            Shizuku.bindUserService(userServiceArgs, userServiceConnection)
-        }.onFailure {
-            pendingConnection = null
-            deferred.complete(null)
+        try {
+            runCatching {
+                Shizuku.bindUserService(userServiceArgs, userServiceConnection)
+            }.onFailure {
+                deferred.complete(null)
+            }
+            withTimeoutOrNull(BIND_TIMEOUT_MS) { deferred.await() }
+        } finally {
+            if (pendingConnection === deferred) {
+                pendingConnection = null
+            }
         }
-        withTimeoutOrNull(BIND_TIMEOUT_MS) { deferred.await() }
     }
 
     private fun executeDirectRoot(command: Array<String>): CommandResult {

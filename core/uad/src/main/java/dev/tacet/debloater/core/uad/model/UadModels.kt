@@ -44,10 +44,17 @@ enum class RuleConflictPolicy(val label: String, val subtitle: String) {
     ),
 }
 
+enum class PackageSortOrder(val label: String) {
+    RISK_TIER("Risk tier"),
+    APP_NAME("App name (A–Z)"),
+    PACKAGE_NAME("Package ID"),
+}
+
 data class FilterState(
     val searchQuery: String = "",
     val selectedTab: PackageFilterTab = PackageFilterTab.ALL,
     val selectedRiskFilter: RemovalTier? = null,
+    val sortOrder: PackageSortOrder = PackageSortOrder.RISK_TIER,
     val showSystemOnly: Boolean = true,
     val showUninstalledOrDisabled: Boolean = true,
     val showUncategorized: Boolean = false,
