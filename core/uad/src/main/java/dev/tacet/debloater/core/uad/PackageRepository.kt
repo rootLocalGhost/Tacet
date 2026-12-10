@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.ListSerializer
@@ -161,7 +162,7 @@ class PackageRepository @Inject constructor(
                     .distinct(),
             )
         }
-    }
+    }.flowOn(Dispatchers.Default)
 
     private fun resolveWinningRule(
         candidates: List<Pair<PackageRule, Int>>,
@@ -450,8 +451,8 @@ class PackageRepository @Inject constructor(
         description: String = "",
     ): Result<DefinitionSource> = withContext(Dispatchers.IO) {
         val trimmedUrl = remoteUrl.trim()
-        if (!trimmedUrl.startsWith("https://") && !trimmedUrl.startsWith("http://")) {
-            return@withContext Result.failure(IllegalArgumentException("URL must start with https:// or http://"))
+        if (!trimmedUrl.startsWith("https://", ignoreCase = true)) {
+            return@withContext Result.failure(IllegalArgumentException("Only HTTPS URLs are permitted"))
         }
 
         val sourceId = "custom_url_${UUID.randomUUID()}"
@@ -561,6 +562,9 @@ class PackageRepository @Inject constructor(
             installedPackageNames = installedNames,
         )
     }
+
+    suspend fun getRequestedPermissionsCount(packageName: String): Int =
+        shizukuExecutor.getRequestedPermissionsCount(packageName)
 
     suspend fun executePackageAction(
         item: DebloatPackageItem,

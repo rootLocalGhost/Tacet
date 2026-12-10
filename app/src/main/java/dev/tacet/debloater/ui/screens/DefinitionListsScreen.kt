@@ -160,7 +160,7 @@ fun DefinitionListsScreen(
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                text = "All built-in community lists are enabled offline and remote sources auto-sync in the background on startup. Tap Sync Now anytime for an immediate refresh.",
+                                text = "All built-in community lists are available offline. Tap Sync Now anytime for a manual refresh — zero background or automatic network calls.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -461,7 +461,7 @@ private fun AddRemoteSourceDialog(
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("Raw JSON URL") },
+                    label = { Text("HTTPS JSON URL") },
                     placeholder = { Text("https://raw.githubusercontent.com/...") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
@@ -478,7 +478,7 @@ private fun AddRemoteSourceDialog(
         confirmButton = {
             Button(
                 onClick = { onConfirm(name, url, description) },
-                enabled = url.trim().startsWith("http"),
+                enabled = url.trim().startsWith("https://", ignoreCase = true),
             ) {
                 Text("Fetch & Add")
             }
