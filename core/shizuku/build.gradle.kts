@@ -31,6 +31,10 @@ android {
 }
 
 dependencies {
+    constraints {
+        ksp(libs.kotlin.metadata.jvm)
+    }
+
     implementation(libs.androidx.core)
     implementation(libs.kotlinx.coroutines.android)
 
