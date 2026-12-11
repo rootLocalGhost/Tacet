@@ -27,7 +27,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run unit tests
-        run: ./gradlew :core:shizuku:testDebugUnitTest :core:uad:testDebugUnitTest --stacktrace
+        run: |
+          chmod +x gradlew
+          ./gradlew :core:shizuku:testDebugUnitTest :core:uad:testDebugUnitTest --stacktrace
 
       - name: Prepare signing keystore (if configured)
         id: signing

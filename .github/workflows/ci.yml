@@ -29,7 +29,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run unit tests
-        run: ./gradlew :core:shizuku:testDebugUnitTest :core:uad:testDebugUnitTest --stacktrace
+        run: |
+          chmod +x gradlew
+          ./gradlew :core:shizuku:testDebugUnitTest :core:uad:testDebugUnitTest --stacktrace
 
       - name: Compile debug Kotlin & assemble APK
         run: ./gradlew :app:compileDebugKotlin :app:assembleDebug --stacktrace
