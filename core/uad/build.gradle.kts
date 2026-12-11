@@ -31,6 +31,10 @@ ksp {
 }
 
 dependencies {
+    constraints {
+        ksp(libs.kotlin.metadata.jvm)
+    }
+
     implementation(project(":core:shizuku"))
 
     implementation(libs.androidx.core)

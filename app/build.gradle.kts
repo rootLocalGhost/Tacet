@@ -75,6 +75,10 @@ android {
 }
 
 dependencies {
+    constraints {
+        ksp(libs.kotlin.metadata.jvm)
+    }
+
     implementation(project(":core:shizuku"))
     implementation(project(":core:uad"))
 
