@@ -81,7 +81,6 @@ fun PackageDetailSheet(
                 .padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Header
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -110,7 +109,6 @@ fun PackageDetailSheet(
                 }
             }
 
-            // Tier + Category + State Badges
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -147,7 +145,6 @@ fun PackageDetailSheet(
                 }
             }
 
-            // Definition Source Attribution
             Surface(
                 shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surfaceContainer,
@@ -182,7 +179,6 @@ fun PackageDetailSheet(
                 }
             }
 
-            // UAD Description
             Text(
                 text = item.description.ifBlank {
                     "No loaded UAD-ng or community definition matches this package. Inspect dependencies carefully before silencing."
@@ -191,7 +187,6 @@ fun PackageDetailSheet(
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            // Metadata grid
             Surface(
                 shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surfaceContainer,
@@ -211,7 +206,6 @@ fun PackageDetailSheet(
                 }
             }
 
-            // Live Bidirectional Dependency Guardrail Inspector
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
             Row(
@@ -294,7 +288,6 @@ fun PackageDetailSheet(
                     )
                 }
 
-                // Bidirectional rule links (dependencies <-> neededBy)
                 val allDeps = (guardrailReport.uadDependencies + item.dependencies).distinct()
                 val allNeededBy = (guardrailReport.uadNeededBy + item.neededBy).distinct()
                 if (allDeps.isNotEmpty() || allNeededBy.isNotEmpty()) {
@@ -368,7 +361,6 @@ fun PackageDetailSheet(
                 }
             }
 
-            // Action Buttons (lower emphasis on left, higher emphasis on right)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),

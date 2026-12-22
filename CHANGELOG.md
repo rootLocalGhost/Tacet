@@ -1,27 +1,13 @@
 # Changelog
 
-All notable changes to **Tacet** will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
 ## [1.5.0] - 2026-12-10
 
-### Security
-- Enforced HTTPS-only URLs and a 10 MiB response size cap in `UadRemoteSyncClient`.
-- Removed automatic startup remote sync so all network syncs are strictly manual.
-- Expanded `DependencyGuardrailInspector` checks to run across all packages in batch actions.
-
-### Performance & Reliability
-- Cached operational privilege status in `ShizukuManager` during batch operations and fixed bind timeout cleanup.
-- Loaded `requestedPermissionsCount` lazily on package inspection instead of bulk `GET_PERMISSIONS` scans.
-- Moved rule merging, filtering, and sorting onto `Dispatchers.Default` with a 150ms search debounce and stale inspect job cancellation.
-
-### UI & UX
-- Replaced the 7-chip horizontal filter bar with a clean `Filter & Sort` bottom sheet and active filter count badge.
-- Added sorting by Risk tier, App name (A–Z), and Package ID, with updated defaults (sort by Risk tier, all apps, uninstalled/frozen, and unclassified enabled).
-- Added **Select All Filtered** to `ExpressiveFloatingToolbar`, `BackHandler` to exit selection mode, an inline read-only notice in `PackageDetailSheet`, and hid the redundant Shizuku status banner when connected.
-- Updated the static launcher icon to a high-contrast Ocean-Obsidian & Luminous Cyan palette.
+### Changed
+- Remote definition-list sync now requires HTTPS, limits responses to 10 MiB, and runs only when requested.
+- Batch actions check dependencies for every package. Shizuku status is cached during batch operations, and binder timeout cleanup was improved.
+- Permission counts are loaded when package details are inspected. Filtering and sorting run off the main thread, with a 150 ms search debounce.
+- Added a filter and sort sheet, select-all-filtered action, Back handling for selection mode, and a read-only package detail notice.
+- Changed the default package filters and sort order; updated the launcher icon.
 
 ## [1.0.0] - 2026-12-09
 

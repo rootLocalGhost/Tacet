@@ -51,10 +51,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 
-/**
- * Choreographed Material 3 Expressive launch animation (~2.15s) seamlessly taking over
- * from the Android SplashScreen with live dynamic system colors and tap-to-skip.
- */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TacetLaunchOverlay(
@@ -115,7 +111,6 @@ fun TacetLaunchOverlay(
         }
 
         coroutineScope {
-            // Ambient tonal aura & initial harmonic oscillation
             launch {
                 auraAlpha.animateTo(1f, animationSpec = tween(650, easing = FastOutSlowInEasing))
             }
@@ -126,7 +121,6 @@ fun TacetLaunchOverlay(
                 )
             }
 
-            // Stage 1: Expressive M3 badge morph + orbital arcs sweep
             launch {
                 logoScale.animateTo(1.04f, animationSpec = spatialSpring)
                 logoScale.animateTo(1f, animationSpec = effectsSpring)
@@ -141,7 +135,6 @@ fun TacetLaunchOverlay(
                 arcProgress.animateTo(1f, animationSpec = tween(720, easing = FastOutSlowInEasing))
             }
 
-            // Stage 2: Precision silence slash sweeps across & silences wave energy
             launch {
                 delay(460L)
                 slashProgress.animateTo(1f, animationSpec = tween(540, easing = FastOutSlowInEasing))
@@ -161,7 +154,6 @@ fun TacetLaunchOverlay(
                 }
             }
 
-            // Stage 3: Emblem lifts slightly as "Tacet" + "SILENCE THE BLOAT" lockup springs in
             launch {
                 delay(920L)
                 launch {
@@ -185,7 +177,6 @@ fun TacetLaunchOverlay(
             }
         }
 
-        // Hold final hero lockup briefly before smoothly revealing the app
         delay(560L)
         coroutineScope {
             launch {
@@ -236,7 +227,6 @@ fun TacetLaunchOverlay(
             },
         contentAlignment = Alignment.Center,
     ) {
-        // Dynamic tonal radial aura & expanding silence ripple
         Canvas(modifier = Modifier.fillMaxSize()) {
             val maxDim = size.maxDimension
             val aura = auraAlpha.value

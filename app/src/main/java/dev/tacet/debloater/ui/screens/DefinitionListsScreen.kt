@@ -142,7 +142,6 @@ fun DefinitionListsScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                // Sync & Add Custom List Actions
                 item(key = "actions_card") {
                     Surface(
                         shape = MaterialTheme.shapes.extraLarge,
@@ -198,7 +197,6 @@ fun DefinitionListsScreen(
                     }
                 }
 
-                // Overlap Conflict Resolution Policy
                 item(key = "conflict_policy_card") {
                     Surface(
                         shape = MaterialTheme.shapes.extraLarge,

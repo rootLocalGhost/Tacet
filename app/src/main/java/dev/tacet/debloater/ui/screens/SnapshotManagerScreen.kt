@@ -135,7 +135,6 @@ fun SnapshotManagerScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                // Offline-First UAD-Next & Community Rule Sync Card
                 item(key = "uad_sync_card") {
                     Surface(
                         shape = MaterialTheme.shapes.extraLarge,
@@ -174,7 +173,6 @@ fun SnapshotManagerScreen(
                     }
                 }
 
-                // Presets Header
                 item(key = "presets_header") {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
@@ -279,7 +277,6 @@ fun SnapshotManagerScreen(
                     }
                 }
 
-                // Rollback Snapshots Header
                 item(key = "snapshots_header") {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

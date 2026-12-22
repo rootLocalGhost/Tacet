@@ -1,7 +1,7 @@
 # Build & Release
 
 ## Prerequisites
-- **JDK 17** or newer
+- **JDK 25** (the configured Gradle daemon JVM; app source and bytecode target Java 17)
 - **Android SDK** (`compileSdk 37`, `minSdk 26`, `targetSdk 37`)
 - **Gradle Wrapper** (`./gradlew` / `.\gradlew.bat`)
 

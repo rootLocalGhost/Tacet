@@ -1,6 +1,5 @@
-- v1.5.0 release (versionCode 2)
-- Enforced HTTPS-only remote list sync with 10 MiB payload cap and strictly manual sync
-- Full batch guardrail checks, Shizuku binder caching, and lazy permission inspection
-- New Filter & Sort bottom sheet, Select All Filtered, BackHandler selection clear, and read-only notice
-- Updated default filters: sort by risk tier, all apps, uninstalled/frozen, and unclassified enabled
-- High-contrast Ocean-Obsidian & Luminous Cyan static launcher icon
+v1.5.0
+- Remote list sync requires HTTPS, has a 10 MiB response limit, and runs on request.
+- Batch actions check dependencies for every package.
+- Added filter and sort controls, select-all-filtered, and clearer selection handling.
+- Updated package list defaults and launcher icon.

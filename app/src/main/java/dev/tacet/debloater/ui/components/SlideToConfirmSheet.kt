@@ -298,7 +298,6 @@ private fun SlideToConfirmTrack(
 
         val progress = (offsetX.value / maxOffsetPx).coerceIn(0f, 1f)
 
-        // Progress fill track
         Box(
             modifier = Modifier
                 .fillMaxWidth(fraction = ((offsetX.value + with(density) { thumbSize.toPx() }) / (maxOffsetPx + with(density) { thumbSize.toPx() })).coerceIn(0f, 1f))

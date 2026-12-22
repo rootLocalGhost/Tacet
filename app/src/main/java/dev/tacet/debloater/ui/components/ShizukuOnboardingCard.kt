@@ -52,10 +52,6 @@ import dev.tacet.debloater.core.shizuku.ShizukuManager
 import dev.tacet.debloater.core.shizuku.model.PrivilegeStatus
 import dev.tacet.debloater.ui.theme.TacetMotion
 
-/**
- * Non-intrusive runtime recovery & status banner displayed in the main package workspace.
- * Automatically surfaces quick-recovery actions if Shizuku disconnects or permission is revoked.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ShizukuRecoveryBanner(

@@ -226,7 +226,6 @@ private fun TacetNavHost(
     val snapshotsViewModel: SnapshotsViewModel = hiltViewModel()
     val settingsViewModel: SettingsViewModel = hiltViewModel()
 
-    // Lifecycle-aware Shizuku binder & permission recovery across the app shell
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         mainViewModel.onRefreshPrivilegeStatus()
         settingsViewModel.onRefreshPrivilegeStatus()
@@ -535,7 +534,7 @@ private fun TacetNavHost(
             },
         )
 
-        // Custom Material 3 Expressive Floating Notification Overlay (never collides with bottom toolbars)
+        // Keep the notification overlay clear of bottom toolbars.
         TacetNotificationHost(
             state = notificationState,
             modifier = Modifier.align(Alignment.TopCenter),

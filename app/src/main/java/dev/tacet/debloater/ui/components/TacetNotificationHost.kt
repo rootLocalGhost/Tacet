@@ -354,7 +354,6 @@ private fun ExpressiveNotificationBanner(
                 }
             }
 
-            // Expressive countdown bar along the bottom edge of the notification pill
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -186,7 +186,6 @@ class DependencyGuardrailInspector @Inject constructor(
             result += CriticalSystemCategory.CORE_FRAMEWORK
         }
 
-        // Check active Home Launchers
         val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         val homeResolves = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             context.packageManager.queryIntentActivities(
@@ -201,7 +200,6 @@ class DependencyGuardrailInspector @Inject constructor(
             result += CriticalSystemCategory.LAUNCHER
         }
 
-        // Check enabled Input Methods (keyboards)
         val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
         if (imm?.enabledInputMethodList?.any { it.packageName == packageName } == true) {
             result += CriticalSystemCategory.INPUT_METHOD

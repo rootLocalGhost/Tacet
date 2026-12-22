@@ -100,7 +100,6 @@ fun SetupScreen(
                         .padding(horizontal = 20.dp, vertical = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    // Expressive Spring Step Dots
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center,
@@ -397,7 +396,6 @@ private fun SetupRisksPage(
             description = "Uninstalled system apps remain in /system until a factory reset, which restores them automatically. You can also restore packages via Tacet Snapshots or ADB.",
         )
 
-        // Explicit Acknowledgment Toggle Card with spatial shape morph
         val ackCorner by animateDpAsState(
             targetValue = if (riskAcknowledged) 28.dp else 16.dp,
             animationSpec = TacetMotion.dpBouncySpring(),

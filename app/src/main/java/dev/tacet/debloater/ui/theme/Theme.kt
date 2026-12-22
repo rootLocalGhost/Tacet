@@ -14,11 +14,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 
-/**
- * Official Material 3 Expressive MotionScheme bridge.
- * Delegates spatial (bounds, position, rotation, corner radius) and effects (color, alpha)
- * animations to the active device-aware MaterialTheme.motionScheme.
- */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 object TacetMotion {
     @Composable

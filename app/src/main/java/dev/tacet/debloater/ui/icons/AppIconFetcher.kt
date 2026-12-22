@@ -42,8 +42,7 @@ class AppIconFetcher(
             pm.defaultActivityIcon
         }
 
-        // Pre-rasterize AdaptiveIconDrawable / vector icons off the main thread so 120Hz LazyColumn
-        // scrolling uploads cached bitmaps cleanly with zero UI-thread vector tessellation.
+        // Rasterize vector icons off the main thread to avoid doing that work during scrolling.
         val targetPx = (48f * options.context.resources.displayMetrics.density)
             .toInt()
             .coerceIn(96, 144)

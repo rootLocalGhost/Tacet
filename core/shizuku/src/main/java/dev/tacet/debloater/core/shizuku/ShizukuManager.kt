@@ -165,7 +165,7 @@ class ShizukuManager @Inject constructor(
     }
 
     fun requestShizukuPermission() {
-        runCatching {
+        val runCatching = runCatching {
             if (Shizuku.pingBinder() && !Shizuku.isPreV11()) {
                 Shizuku.requestPermission(REQUEST_CODE_SHIZUKU)
             }
@@ -314,7 +314,7 @@ class ShizukuManager @Inject constructor(
     }
 
     fun release() {
-        runCatching {
+        val runCatching = runCatching {
             Shizuku.unbindUserService(userServiceArgs, userServiceConnection, true)
             Shizuku.removeBinderReceivedListener(binderReceivedListener)
             Shizuku.removeBinderDeadListener(binderDeadListener)

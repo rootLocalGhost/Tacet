@@ -22,10 +22,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/**
- * Dynamic Material 3 Expressive brand emblem for Tacet ("Silence the bloat").
- * Uses live MaterialTheme.colorScheme roles so it always adapts to system Material You colors.
- */
 @Composable
 fun TacetLogoMark(
     modifier: Modifier = Modifier,
@@ -75,7 +71,6 @@ fun TacetLogoMark(
             }
         }
 
-        // Outer orbital precision arcs (radius 29 on 108x108 virtual space)
         val clampedArc = arcProgress.coerceIn(0f, 1f)
         if (clampedArc > 0.01f) {
             val arcRadius = 29f * scale
@@ -104,14 +99,12 @@ fun TacetLogoMark(
             )
         }
 
-        // Harmonic bars with optional acoustic vibration before the silence slash settles them
         val barStroke = 5.5f * scale
         val energy = waveEnergy.coerceIn(0f, 1f)
         val leftLift = energy * 4.2f * sin(wavePhase)
         val centerPulse = energy * 3.0f * sin(wavePhase + 1.4f)
         val rightLift = energy * 4.2f * sin(wavePhase + 2.8f)
 
-        // Left upper wave bar
         drawLine(
             color = barsColor,
             start = pt(41f, 43f - leftLift),
@@ -119,7 +112,6 @@ fun TacetLogoMark(
             strokeWidth = barStroke,
             cap = StrokeCap.Round,
         )
-        // Center upper wave bar
         drawLine(
             color = barsColor,
             start = pt(54f, 34f - centerPulse),
@@ -127,7 +119,6 @@ fun TacetLogoMark(
             strokeWidth = barStroke,
             cap = StrokeCap.Round,
         )
-        // Center lower wave bar
         drawLine(
             color = barsColor,
             start = pt(54f, 64f),
@@ -135,7 +126,6 @@ fun TacetLogoMark(
             strokeWidth = barStroke,
             cap = StrokeCap.Round,
         )
-        // Right lower wave bar
         drawLine(
             color = barsColor,
             start = pt(67f, 51f - rightLift * 0.5f),
@@ -144,7 +134,6 @@ fun TacetLogoMark(
             cap = StrokeCap.Round,
         )
 
-        // Diagonal precision silence slash from (36, 72) to (72, 36)
         val clampedSlash = slashProgress.coerceIn(0f, 1f)
         if (clampedSlash > 0.01f) {
             val startPt = pt(36f, 72f)

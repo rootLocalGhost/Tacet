@@ -226,7 +226,6 @@ fun PackageListScreen(
                         LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
 
-                    // M3 Expressive Tonal Search Pill + Filter & Sort Trigger
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -288,7 +287,6 @@ fun PackageListScreen(
                         }
                     }
 
-                    // M3 Expressive Connected Button Group filter tabs
                     ConnectedFilterBar(
                         selectedTab = state.selectedTab,
                         tabCounts = state.tabCounts,
@@ -393,7 +391,6 @@ fun PackageListScreen(
             }
         }
 
-        // M3 Expressive Floating Action Toolbar for Batch Operations
         ExpressiveFloatingToolbar(
             selectedCount = state.selectedPackages.size,
             onFreezeSelected = { onRequestBatchAction(PackageActionType.DISABLE_FREEZE) },
@@ -421,7 +418,6 @@ fun PackageListScreen(
         )
     }
 
-    // Package Detail & Dependency Inspector Sheet
     state.inspectedPackage?.let { inspected ->
         PackageDetailSheet(
             item = inspected,
@@ -433,7 +429,6 @@ fun PackageListScreen(
         )
     }
 
-    // Destructive Slide-to-Confirm Guardrail Sheet for Unsafe/Expert packages
     state.pendingConfirmation?.let { pending ->
         SlideToConfirmSheet(
             targetPackages = pending.packages,
