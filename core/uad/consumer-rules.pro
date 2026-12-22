@@ -1,3 +1,3 @@
 -keepattributes *Annotation*, InnerClasses
--keep,includedescriptorclasses class dev.tacet.debloater.core.uad.**$$serializer { *; }
--keepclassmembers class dev.tacet.debloater.core.uad.** { *** Companion; }
+-keep,includedescriptorclasses class com.rootlocalghost.tacet.core.uad.**$$serializer { *; }
+-keepclassmembers class com.rootlocalghost.tacet.core.uad.** { *** Companion; }

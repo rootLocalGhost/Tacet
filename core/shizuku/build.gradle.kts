@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.tacet.debloater.core.shizuku"
+    namespace = "com.rootlocalghost.tacet.core.shizuku"
 
     compileSdk {
         version = release(37) {

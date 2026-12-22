@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.tacet.debloater.core.uad"
+    namespace = "com.rootlocalghost.tacet.core.uad"
 
     compileSdk {
         version = release(37) {
