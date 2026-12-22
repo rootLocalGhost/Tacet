@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.components
+package com.rootlocalghost.tacet.ui.components
 
 import android.provider.Settings
 import androidx.compose.animation.core.Animatable
@@ -45,7 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.tacet.debloater.ui.theme.TacetMotion
+import com.rootlocalghost.tacet.ui.theme.TacetMotion
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

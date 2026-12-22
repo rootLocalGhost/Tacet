@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.screens
+package com.rootlocalghost.tacet.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -45,13 +45,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import dev.tacet.debloater.core.shizuku.model.DependencyGuardrailReport
-import dev.tacet.debloater.core.shizuku.model.PackageActionType
-import dev.tacet.debloater.core.uad.model.DebloatPackageItem
-import dev.tacet.debloater.core.uad.model.RemovalTier
-import dev.tacet.debloater.ui.components.RiskBadgeContainer
-import dev.tacet.debloater.ui.icons.AppIcon
-import dev.tacet.debloater.ui.theme.TacetMonospaceStyles
+import com.rootlocalghost.tacet.core.shizuku.model.DependencyGuardrailReport
+import com.rootlocalghost.tacet.core.shizuku.model.PackageActionType
+import com.rootlocalghost.tacet.core.uad.model.DebloatPackageItem
+import com.rootlocalghost.tacet.core.uad.model.RemovalTier
+import com.rootlocalghost.tacet.ui.components.RiskBadgeContainer
+import com.rootlocalghost.tacet.ui.icons.AppIcon
+import com.rootlocalghost.tacet.ui.theme.TacetMonospaceStyles
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable

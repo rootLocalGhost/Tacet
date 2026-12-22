@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.components
+package com.rootlocalghost.tacet.ui.components
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +31,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.core.uad.model.PackageFilterTab
+import com.rootlocalghost.tacet.core.uad.model.PackageFilterTab
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

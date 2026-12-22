@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.theme
+package com.rootlocalghost.tacet.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
@@ -6,7 +6,7 @@ import androidx.compose.material3.expressiveLightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import dev.tacet.debloater.core.uad.model.RemovalTier
+import com.rootlocalghost.tacet.core.uad.model.RemovalTier
 
 // Static fallback tonal palette (used on pre-Android 12 or when dynamic color is unavailable)
 val TacetLightColorScheme = expressiveLightColorScheme().copy(

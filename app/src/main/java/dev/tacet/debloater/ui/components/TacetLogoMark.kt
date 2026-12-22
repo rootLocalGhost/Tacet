@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.components
+package com.rootlocalghost.tacet.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.ui.theme.TacetTheme
+import com.rootlocalghost.tacet.ui.theme.TacetTheme
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

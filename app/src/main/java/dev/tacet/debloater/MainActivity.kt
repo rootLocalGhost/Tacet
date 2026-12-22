@@ -1,4 +1,4 @@
-package dev.tacet.debloater
+package com.rootlocalghost.tacet
 
 import android.net.Uri
 import android.os.Build
@@ -51,25 +51,25 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
-import dev.tacet.debloater.core.shizuku.model.PackageActionType
-import dev.tacet.debloater.ui.components.TacetLaunchOverlay
-import dev.tacet.debloater.ui.components.TacetNotificationHost
-import dev.tacet.debloater.ui.components.TacetNotificationIcon
-import dev.tacet.debloater.ui.components.TacetNotificationTone
-import dev.tacet.debloater.ui.components.rememberTacetNotificationState
-import dev.tacet.debloater.ui.screens.DefinitionListsScreen
-import dev.tacet.debloater.ui.screens.PackageListScreen
-import dev.tacet.debloater.ui.screens.SettingsScreen
-import dev.tacet.debloater.ui.screens.SetupScreen
-import dev.tacet.debloater.ui.screens.SnapshotManagerScreen
-import dev.tacet.debloater.ui.theme.TacetTheme
-import dev.tacet.debloater.ui.viewmodel.DebloaterEvent
-import dev.tacet.debloater.ui.viewmodel.MainViewModel
-import dev.tacet.debloater.ui.viewmodel.SettingsEvent
-import dev.tacet.debloater.ui.viewmodel.SettingsViewModel
-import dev.tacet.debloater.ui.viewmodel.SetupViewModel
-import dev.tacet.debloater.ui.viewmodel.SnapshotsEvent
-import dev.tacet.debloater.ui.viewmodel.SnapshotsViewModel
+import com.rootlocalghost.tacet.core.shizuku.model.PackageActionType
+import com.rootlocalghost.tacet.ui.components.TacetLaunchOverlay
+import com.rootlocalghost.tacet.ui.components.TacetNotificationHost
+import com.rootlocalghost.tacet.ui.components.TacetNotificationIcon
+import com.rootlocalghost.tacet.ui.components.TacetNotificationTone
+import com.rootlocalghost.tacet.ui.components.rememberTacetNotificationState
+import com.rootlocalghost.tacet.ui.screens.DefinitionListsScreen
+import com.rootlocalghost.tacet.ui.screens.PackageListScreen
+import com.rootlocalghost.tacet.ui.screens.SettingsScreen
+import com.rootlocalghost.tacet.ui.screens.SetupScreen
+import com.rootlocalghost.tacet.ui.screens.SnapshotManagerScreen
+import com.rootlocalghost.tacet.ui.theme.TacetTheme
+import com.rootlocalghost.tacet.ui.viewmodel.DebloaterEvent
+import com.rootlocalghost.tacet.ui.viewmodel.MainViewModel
+import com.rootlocalghost.tacet.ui.viewmodel.SettingsEvent
+import com.rootlocalghost.tacet.ui.viewmodel.SettingsViewModel
+import com.rootlocalghost.tacet.ui.viewmodel.SetupViewModel
+import com.rootlocalghost.tacet.ui.viewmodel.SnapshotsEvent
+import com.rootlocalghost.tacet.ui.viewmodel.SnapshotsViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable

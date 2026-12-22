@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.components
+package com.rootlocalghost.tacet.ui.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.BorderStroke
@@ -59,11 +59,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.core.shizuku.model.DependencyGuardrailReport
-import dev.tacet.debloater.core.shizuku.model.PackageActionType
-import dev.tacet.debloater.core.uad.model.DebloatPackageItem
-import dev.tacet.debloater.ui.theme.TacetMonospaceStyles
-import dev.tacet.debloater.ui.theme.TacetMotion
+import com.rootlocalghost.tacet.core.shizuku.model.DependencyGuardrailReport
+import com.rootlocalghost.tacet.core.shizuku.model.PackageActionType
+import com.rootlocalghost.tacet.core.uad.model.DebloatPackageItem
+import com.rootlocalghost.tacet.ui.theme.TacetMonospaceStyles
+import com.rootlocalghost.tacet.ui.theme.TacetMotion
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 

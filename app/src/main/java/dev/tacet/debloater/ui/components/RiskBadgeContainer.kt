@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.components
+package com.rootlocalghost.tacet.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -22,8 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.core.uad.model.RemovalTier
-import dev.tacet.debloater.ui.theme.LocalRiskTierColors
+import com.rootlocalghost.tacet.core.uad.model.RemovalTier
+import com.rootlocalghost.tacet.ui.theme.LocalRiskTierColors
 
 @Composable
 fun RiskBadgeContainer(

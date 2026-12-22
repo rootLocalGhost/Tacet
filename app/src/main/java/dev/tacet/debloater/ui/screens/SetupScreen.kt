@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.screens
+package com.rootlocalghost.tacet.ui.screens
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -59,10 +59,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.ui.components.ShizukuOnboardingCard
-import dev.tacet.debloater.ui.components.TacetLogoMark
-import dev.tacet.debloater.ui.theme.TacetMotion
-import dev.tacet.debloater.ui.viewmodel.SetupUiState
+import com.rootlocalghost.tacet.ui.components.ShizukuOnboardingCard
+import com.rootlocalghost.tacet.ui.components.TacetLogoMark
+import com.rootlocalghost.tacet.ui.theme.TacetMotion
+import com.rootlocalghost.tacet.ui.viewmodel.SetupUiState
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

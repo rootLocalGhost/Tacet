@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.theme
+package com.rootlocalghost.tacet.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes

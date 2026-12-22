@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.theme
+package com.rootlocalghost.tacet.ui.theme
 
 import android.os.Build
 import androidx.compose.animation.core.FiniteAnimationSpec

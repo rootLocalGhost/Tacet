@@ -1,4 +1,4 @@
-package dev.tacet.debloater
+package com.rootlocalghost.tacet
 
 import android.app.Application
 import android.content.Context
@@ -8,8 +8,8 @@ import coil3.SingletonImageLoader
 import coil3.memory.MemoryCache
 import coil3.request.crossfade
 import dagger.hilt.android.HiltAndroidApp
-import dev.tacet.debloater.ui.icons.AppIconFetcher
-import dev.tacet.debloater.ui.icons.AppIconKeyer
+import com.rootlocalghost.tacet.ui.icons.AppIconFetcher
+import com.rootlocalghost.tacet.ui.icons.AppIconKeyer
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 @HiltAndroidApp

@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.screens
+package com.rootlocalghost.tacet.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -105,22 +105,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import dev.tacet.debloater.core.shizuku.model.PackageActionType
-import dev.tacet.debloater.core.uad.model.DebloatPackageItem
-import dev.tacet.debloater.core.uad.model.PackageFilterTab
-import dev.tacet.debloater.core.uad.model.PackageSortOrder
-import dev.tacet.debloater.core.uad.model.RemovalTier
-import dev.tacet.debloater.core.uad.model.UadSyncState
-import dev.tacet.debloater.ui.components.ConnectedFilterBar
-import dev.tacet.debloater.ui.components.ExpressiveFloatingToolbar
-import dev.tacet.debloater.ui.components.RiskBadgeContainer
-import dev.tacet.debloater.ui.components.ShizukuRecoveryBanner
-import dev.tacet.debloater.ui.components.SlideToConfirmSheet
-import dev.tacet.debloater.ui.icons.AppIcon
-import dev.tacet.debloater.ui.theme.TacetMonospaceStyles
-import dev.tacet.debloater.ui.theme.TacetMotion
-import dev.tacet.debloater.ui.theme.LocalRiskTierColors
-import dev.tacet.debloater.ui.viewmodel.DebloaterUiState
+import com.rootlocalghost.tacet.core.shizuku.model.PackageActionType
+import com.rootlocalghost.tacet.core.uad.model.DebloatPackageItem
+import com.rootlocalghost.tacet.core.uad.model.PackageFilterTab
+import com.rootlocalghost.tacet.core.uad.model.PackageSortOrder
+import com.rootlocalghost.tacet.core.uad.model.RemovalTier
+import com.rootlocalghost.tacet.core.uad.model.UadSyncState
+import com.rootlocalghost.tacet.ui.components.ConnectedFilterBar
+import com.rootlocalghost.tacet.ui.components.ExpressiveFloatingToolbar
+import com.rootlocalghost.tacet.ui.components.RiskBadgeContainer
+import com.rootlocalghost.tacet.ui.components.ShizukuRecoveryBanner
+import com.rootlocalghost.tacet.ui.components.SlideToConfirmSheet
+import com.rootlocalghost.tacet.ui.icons.AppIcon
+import com.rootlocalghost.tacet.ui.theme.TacetMonospaceStyles
+import com.rootlocalghost.tacet.ui.theme.TacetMotion
+import com.rootlocalghost.tacet.ui.theme.LocalRiskTierColors
+import com.rootlocalghost.tacet.ui.viewmodel.DebloaterUiState
 
 private val IdlePackageRowShape = RoundedCornerShape(16.dp)
 

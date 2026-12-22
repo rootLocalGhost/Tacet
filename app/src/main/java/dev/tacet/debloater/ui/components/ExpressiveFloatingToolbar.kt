@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.components
+package com.rootlocalghost.tacet.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -34,7 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.ui.theme.TacetMotion
+import com.rootlocalghost.tacet.ui.theme.TacetMotion
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

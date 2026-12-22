@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.screens
+package com.rootlocalghost.tacet.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,11 +58,11 @@ import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.core.uad.model.DebloatPresetProfile
-import dev.tacet.debloater.core.uad.model.RollbackSnapshotItem
-import dev.tacet.debloater.core.uad.model.UadSyncState
-import dev.tacet.debloater.ui.theme.TacetMonospaceStyles
-import dev.tacet.debloater.ui.viewmodel.SnapshotsUiState
+import com.rootlocalghost.tacet.core.uad.model.DebloatPresetProfile
+import com.rootlocalghost.tacet.core.uad.model.RollbackSnapshotItem
+import com.rootlocalghost.tacet.core.uad.model.UadSyncState
+import com.rootlocalghost.tacet.ui.theme.TacetMonospaceStyles
+import com.rootlocalghost.tacet.ui.viewmodel.SnapshotsUiState
 import java.text.DateFormat
 import java.util.Date
 

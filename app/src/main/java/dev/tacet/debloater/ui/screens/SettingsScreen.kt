@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.screens
+package com.rootlocalghost.tacet.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -50,9 +50,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.BuildConfig
-import dev.tacet.debloater.ui.components.ShizukuOnboardingCard
-import dev.tacet.debloater.ui.viewmodel.SettingsUiState
+import com.rootlocalghost.tacet.BuildConfig
+import com.rootlocalghost.tacet.ui.components.ShizukuOnboardingCard
+import com.rootlocalghost.tacet.ui.viewmodel.SettingsUiState
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable

@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.screens
+package com.rootlocalghost.tacet.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -66,10 +66,10 @@ import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.tacet.debloater.core.uad.model.DefinitionSource
-import dev.tacet.debloater.core.uad.model.RuleConflictPolicy
-import dev.tacet.debloater.ui.theme.TacetMonospaceStyles
-import dev.tacet.debloater.ui.viewmodel.SettingsUiState
+import com.rootlocalghost.tacet.core.uad.model.DefinitionSource
+import com.rootlocalghost.tacet.core.uad.model.RuleConflictPolicy
+import com.rootlocalghost.tacet.ui.theme.TacetMonospaceStyles
+import com.rootlocalghost.tacet.ui.viewmodel.SettingsUiState
 import java.text.DateFormat
 import java.util.Date
 

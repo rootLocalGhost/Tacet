@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.icons
+package com.rootlocalghost.tacet.ui.icons
 
 import android.content.pm.PackageManager
 import android.graphics.Bitmap

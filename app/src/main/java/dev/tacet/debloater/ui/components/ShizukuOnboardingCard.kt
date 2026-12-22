@@ -1,4 +1,4 @@
-package dev.tacet.debloater.ui.components
+package com.rootlocalghost.tacet.ui.components
 
 import android.content.Intent
 import androidx.compose.animation.animateContentSize
@@ -48,9 +48,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import dev.tacet.debloater.core.shizuku.ShizukuManager
-import dev.tacet.debloater.core.shizuku.model.PrivilegeStatus
-import dev.tacet.debloater.ui.theme.TacetMotion
+import com.rootlocalghost.tacet.core.shizuku.ShizukuManager
+import com.rootlocalghost.tacet.core.shizuku.model.PrivilegeStatus
+import com.rootlocalghost.tacet.ui.theme.TacetMotion
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

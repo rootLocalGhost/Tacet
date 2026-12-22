@@ -1,14 +1,14 @@
-package dev.tacet.debloater.ui.viewmodel
+package com.rootlocalghost.tacet.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.tacet.debloater.core.shizuku.ShizukuManager
-import dev.tacet.debloater.core.shizuku.model.PrivilegeStatus
-import dev.tacet.debloater.core.uad.PackageRepository
-import dev.tacet.debloater.core.uad.UserPreferencesRepository
-import dev.tacet.debloater.core.uad.model.DefinitionSource
-import dev.tacet.debloater.core.uad.model.RuleConflictPolicy
+import com.rootlocalghost.tacet.core.shizuku.ShizukuManager
+import com.rootlocalghost.tacet.core.shizuku.model.PrivilegeStatus
+import com.rootlocalghost.tacet.core.uad.PackageRepository
+import com.rootlocalghost.tacet.core.uad.UserPreferencesRepository
+import com.rootlocalghost.tacet.core.uad.model.DefinitionSource
+import com.rootlocalghost.tacet.core.uad.model.RuleConflictPolicy
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

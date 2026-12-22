@@ -8,6 +8,6 @@
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
--keep,includedescriptorclasses class dev.tacet.debloater.**$$serializer { *; }
--keepclassmembers class dev.tacet.debloater.** { *** Companion; }
--keepclasseswithmembers class dev.tacet.debloater.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class com.rootlocalghost.tacet.**$$serializer { *; }
+-keepclassmembers class com.rootlocalghost.tacet.** { *** Companion; }
+-keepclasseswithmembers class com.rootlocalghost.tacet.** { kotlinx.serialization.KSerializer serializer(...); }

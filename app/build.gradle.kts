@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.tacet.debloater"
+    namespace = "com.rootlocalghost.tacet"
 
     compileSdk {
         version = release(37) {
@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.tacet.debloater"
+        applicationId = "com.rootlocalghost.tacet"
         minSdk = 26
         targetSdk = 37
         versionCode = 2
