@@ -57,6 +57,7 @@ import com.rootlocalghost.tacet.ui.components.TacetNotificationHost
 import com.rootlocalghost.tacet.ui.components.TacetNotificationIcon
 import com.rootlocalghost.tacet.ui.components.TacetNotificationTone
 import com.rootlocalghost.tacet.ui.components.rememberTacetNotificationState
+import com.rootlocalghost.tacet.ui.screens.ChangelogScreen
 import com.rootlocalghost.tacet.ui.screens.DefinitionListsScreen
 import com.rootlocalghost.tacet.ui.screens.PackageListScreen
 import com.rootlocalghost.tacet.ui.screens.SettingsScreen
@@ -87,6 +88,9 @@ private data object SettingsRoute : NavKey
 @Serializable
 private data object DefinitionListsRoute : NavKey
 
+@Serializable
+private data object ChangelogRoute : NavKey
+
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private var maxSupportedRefreshRate: Float = 120f
@@ -107,9 +111,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         maxSupportedRefreshRate = unlockHighestDisplayRefreshRate()
         setContent {
-            TacetTheme {
+            val settingsViewModel: SettingsViewModel = hiltViewModel()
+            val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+            TacetTheme(
+                themeMode = settingsState.themeMode,
+                dynamicColor = settingsState.dynamicColorEnabled,
+                fontPreset = settingsState.fontPreset,
+            ) {
                 TacetApp(
                     preferredRefreshRateHz = maxSupportedRefreshRate,
+                    settingsViewModel = settingsViewModel,
                     onInitialRouteReady = { keepOsSplash = false },
                 )
             }
@@ -172,6 +183,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun TacetApp(
     preferredRefreshRateHz: Float,
+    settingsViewModel: SettingsViewModel,
     onInitialRouteReady: () -> Unit,
 ) {
     val setupViewModel: SetupViewModel = hiltViewModel()
@@ -200,6 +212,7 @@ private fun TacetApp(
         TacetNavHost(
             startRoute = if (onboardingCompleted) PackagesRoute else SetupRoute,
             setupViewModel = setupViewModel,
+            settingsViewModel = settingsViewModel,
         )
 
         if (showLaunchAnimation) {
@@ -214,6 +227,7 @@ private fun TacetApp(
 private fun TacetNavHost(
     startRoute: NavKey,
     setupViewModel: SetupViewModel,
+    settingsViewModel: SettingsViewModel,
 ) {
     val context = LocalContext.current
     val notificationState = rememberTacetNotificationState()
@@ -224,7 +238,6 @@ private fun TacetNavHost(
 
     val mainViewModel: MainViewModel = hiltViewModel()
     val snapshotsViewModel: SnapshotsViewModel = hiltViewModel()
-    val settingsViewModel: SettingsViewModel = hiltViewModel()
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         mainViewModel.onRefreshPrivilegeStatus()
@@ -509,6 +522,14 @@ private fun TacetNavHost(
                                 backStack.add(SnapshotsRoute)
                             }
                         },
+                        onOpenChangelog = {
+                            if (backStack.lastOrNull() != ChangelogRoute) {
+                                backStack.add(ChangelogRoute)
+                            }
+                        },
+                        onSetThemeMode = settingsViewModel::onSetThemeMode,
+                        onSetDynamicColorEnabled = settingsViewModel::onSetDynamicColorEnabled,
+                        onSetFontPreset = settingsViewModel::onSetFontPreset,
                         onRequestShizukuPermission = settingsViewModel::onRequestShizukuPermission,
                         onRefreshPrivilegeStatus = settingsViewModel::onRefreshPrivilegeStatus,
                         onToggleRootFallback = settingsViewModel::onToggleRootFallback,
@@ -529,6 +550,12 @@ private fun TacetNavHost(
                             safOpenDefinitionListLauncher.launch(arrayOf("application/json", "text/plain"))
                         },
                         onDeleteCustomSource = settingsViewModel::onDeleteCustomSource,
+                    )
+                }
+
+                entry<ChangelogRoute> {
+                    ChangelogScreen(
+                        onNavigateBack = { backStack.removeLastOrNull() },
                     )
                 }
             },

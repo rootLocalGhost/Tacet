@@ -8,7 +8,9 @@ import com.rootlocalghost.tacet.core.shizuku.model.PrivilegeStatus
 import com.rootlocalghost.tacet.core.uad.PackageRepository
 import com.rootlocalghost.tacet.core.uad.UserPreferencesRepository
 import com.rootlocalghost.tacet.core.uad.model.DefinitionSource
+import com.rootlocalghost.tacet.core.uad.model.FontPreset
 import com.rootlocalghost.tacet.core.uad.model.RuleConflictPolicy
+import com.rootlocalghost.tacet.core.uad.model.ThemeMode
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,6 +28,9 @@ data class SettingsUiState(
     val rootFallbackEnabled: Boolean = false,
     val isSyncingAll: Boolean = false,
     val syncingSourceId: String? = null,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val dynamicColorEnabled: Boolean = false,
+    val fontPreset: FontPreset = FontPreset.GOOGLE_SANS_ROUNDED,
 ) {
     val enabledSourceCount: Int get() = sources.count { it.isEnabled }
     val totalEnabledRules: Int get() = sources.filter { it.isEnabled }.sumOf { it.ruleCount }
@@ -38,6 +43,12 @@ sealed interface SettingsEvent {
         val isError: Boolean = false,
     ) : SettingsEvent
 }
+
+private data class AppearancePrefs(
+    val themeMode: ThemeMode,
+    val dynamicColorEnabled: Boolean,
+    val fontPreset: FontPreset,
+)
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -52,26 +63,58 @@ class SettingsViewModel @Inject constructor(
     private val _events = Channel<SettingsEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    private val appearanceFlow = combine(
+        preferencesRepository.themeMode,
+        preferencesRepository.dynamicColorEnabled,
+        preferencesRepository.fontPreset,
+    ) { mode, dynamicColor, font ->
+        AppearancePrefs(mode, dynamicColor, font)
+    }
+
     val uiState: StateFlow<SettingsUiState> = combine(
-        packageRepository.definitionSourcesFlow,
-        preferencesRepository.ruleConflictPolicy,
-        shizukuManager.privilegeStatus,
+        combine(
+            packageRepository.definitionSourcesFlow,
+            preferencesRepository.ruleConflictPolicy,
+            shizukuManager.privilegeStatus,
+        ) { sources, policy, privilege -> Triple(sources, policy, privilege) },
         preferencesRepository.rootFallbackEnabled,
         combine(isSyncingAll, syncingSourceId) { all, one -> all to one },
-    ) { sources, policy, privilege, rootEnabled, syncPair ->
+        appearanceFlow,
+    ) { core, rootEnabled, syncPair, appearance ->
         SettingsUiState(
-            sources = sources,
-            conflictPolicy = policy,
-            privilegeStatus = privilege,
+            sources = core.first,
+            conflictPolicy = core.second,
+            privilegeStatus = core.third,
             rootFallbackEnabled = rootEnabled,
             isSyncingAll = syncPair.first,
             syncingSourceId = syncPair.second,
+            themeMode = appearance.themeMode,
+            dynamicColorEnabled = appearance.dynamicColorEnabled,
+            fontPreset = appearance.fontPreset,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = SettingsUiState(),
     )
+
+    fun onSetThemeMode(mode: ThemeMode) {
+        viewModelScope.launch {
+            preferencesRepository.setThemeMode(mode)
+        }
+    }
+
+    fun onSetDynamicColorEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesRepository.setDynamicColorEnabled(enabled)
+        }
+    }
+
+    fun onSetFontPreset(preset: FontPreset) {
+        viewModelScope.launch {
+            preferencesRepository.setFontPreset(preset)
+        }
+    }
 
     fun onToggleRootFallback(enabled: Boolean) {
         viewModelScope.launch {
