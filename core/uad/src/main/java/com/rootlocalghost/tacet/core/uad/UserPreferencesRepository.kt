@@ -9,7 +9,9 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import com.rootlocalghost.tacet.core.uad.model.FontPreset
 import com.rootlocalghost.tacet.core.uad.model.RuleConflictPolicy
+import com.rootlocalghost.tacet.core.uad.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -30,6 +32,9 @@ class UserPreferencesRepository @Inject constructor(
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         val RISK_ACKNOWLEDGED = booleanPreferencesKey("risk_acknowledged")
         val RULE_CONFLICT_POLICY = stringPreferencesKey("rule_conflict_policy")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
+        val DYNAMIC_COLOR_ENABLED = booleanPreferencesKey("dynamic_color_enabled")
+        val FONT_PRESET = stringPreferencesKey("font_preset")
     }
 
     val rootFallbackEnabled: Flow<Boolean> = context.tacetDataStore.data.map { prefs ->
@@ -66,6 +71,18 @@ class UserPreferencesRepository @Inject constructor(
         }.getOrNull() ?: RuleConflictPolicy.STRICTEST_TIER
     }
 
+    val themeMode: Flow<ThemeMode> = context.tacetDataStore.data.map { prefs ->
+        ThemeMode.fromName(prefs[Keys.THEME_MODE])
+    }
+
+    val dynamicColorEnabled: Flow<Boolean> = context.tacetDataStore.data.map { prefs ->
+        prefs[Keys.DYNAMIC_COLOR_ENABLED] ?: false
+    }
+
+    val fontPreset: Flow<FontPreset> = context.tacetDataStore.data.map { prefs ->
+        FontPreset.fromName(prefs[Keys.FONT_PRESET])
+    }
+
     suspend fun setRootFallbackEnabled(enabled: Boolean) {
         context.tacetDataStore.edit { it[Keys.ROOT_FALLBACK_ENABLED] = enabled }
     }
@@ -96,5 +113,17 @@ class UserPreferencesRepository @Inject constructor(
 
     suspend fun setRuleConflictPolicy(policy: RuleConflictPolicy) {
         context.tacetDataStore.edit { it[Keys.RULE_CONFLICT_POLICY] = policy.name }
+    }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        context.tacetDataStore.edit { it[Keys.THEME_MODE] = mode.name }
+    }
+
+    suspend fun setDynamicColorEnabled(enabled: Boolean) {
+        context.tacetDataStore.edit { it[Keys.DYNAMIC_COLOR_ENABLED] = enabled }
+    }
+
+    suspend fun setFontPreset(preset: FontPreset) {
+        context.tacetDataStore.edit { it[Keys.FONT_PRESET] = preset.name }
     }
 }
