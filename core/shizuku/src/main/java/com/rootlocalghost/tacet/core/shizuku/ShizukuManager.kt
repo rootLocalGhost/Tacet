@@ -25,8 +25,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import rikka.shizuku.Shizuku
-import java.io.BufferedReader
-import java.io.InputStreamReader
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -165,7 +163,7 @@ class ShizukuManager @Inject constructor(
     }
 
     fun requestShizukuPermission() {
-        val runCatching = runCatching {
+        runCatching {
             if (Shizuku.pingBinder() && !Shizuku.isPreV11()) {
                 Shizuku.requestPermission(REQUEST_CODE_SHIZUKU)
             }
@@ -246,18 +244,16 @@ class ShizukuManager @Inject constructor(
                 "'" + arg.replace("'", "'\\''") + "'"
             }
             val process = ProcessBuilder("su", "-c", joined).start()
-            val stdout = StringBuilder()
-            val stderr = StringBuilder()
+            var stdout = ""
+            var stderr = ""
 
             val outThread = Thread {
-                BufferedReader(InputStreamReader(process.inputStream)).use { r ->
-                    r.forEachLine { stdout.appendLine(it) }
-                }
+                stdout = runCatching { ProcessOutputReader.readBounded(process.inputStream) }
+                    .getOrDefault("")
             }
             val errThread = Thread {
-                BufferedReader(InputStreamReader(process.errorStream)).use { r ->
-                    r.forEachLine { stderr.appendLine(it) }
-                }
+                stderr = runCatching { ProcessOutputReader.readBounded(process.errorStream) }
+                    .getOrDefault("")
             }
             outThread.start()
             errThread.start()
@@ -265,11 +261,13 @@ class ShizukuManager @Inject constructor(
             val finished = process.waitFor(20, TimeUnit.SECONDS)
             if (!finished) {
                 process.destroyForcibly()
-                return CommandResult(124, stdout.toString().trim(), "Root command timed out")
+                outThread.join(1_000)
+                errThread.join(1_000)
+                return CommandResult(124, stdout, "Root command timed out")
             }
             outThread.join(1_500)
             errThread.join(1_500)
-            CommandResult(process.exitValue(), stdout.toString().trim(), stderr.toString().trim())
+            CommandResult(process.exitValue(), stdout, stderr)
         } catch (t: Throwable) {
             CommandResult(-1, "", t.message ?: "Root su unavailable")
         }
@@ -314,7 +312,7 @@ class ShizukuManager @Inject constructor(
     }
 
     fun release() {
-        val runCatching = runCatching {
+        runCatching {
             Shizuku.unbindUserService(userServiceArgs, userServiceConnection, true)
             Shizuku.removeBinderReceivedListener(binderReceivedListener)
             Shizuku.removeBinderDeadListener(binderDeadListener)

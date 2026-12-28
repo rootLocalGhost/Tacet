@@ -1,14 +1,12 @@
 package com.rootlocalghost.tacet.core.shizuku
 
 import androidx.annotation.Keep
-import java.io.BufferedReader
-import java.io.InputStreamReader
 import java.util.concurrent.TimeUnit
 import kotlin.system.exitProcess
 
 /**
- * Executed inside Shizuku's privileged user service process (UID 2000 ADB shell or UID 0 root).
- * Replaces deprecated/private Shizuku.newProcess APIs cleanly in Shizuku API 13.1.5+.
+ * Runs inside Shizuku's privileged user service process (UID 2000 ADB shell or UID 0 root).
+ * Replaces deprecated Shizuku.newProcess APIs in Shizuku API 13.1.5+.
  */
 @Keep
 class ShellUserService : IShellUserService.Stub() {
@@ -23,26 +21,16 @@ class ShellUserService : IShellUserService.Stub() {
         }
         return try {
             val process = ProcessBuilder(*command).start()
-            val stdoutBuilder = StringBuilder()
-            val stderrBuilder = StringBuilder()
+            var stdout = ""
+            var stderr = ""
 
             val outThread = Thread {
-                BufferedReader(InputStreamReader(process.inputStream)).use { reader ->
-                    var line = reader.readLine()
-                    while (line != null) {
-                        stdoutBuilder.appendLine(line)
-                        line = reader.readLine()
-                    }
-                }
+                stdout = runCatching { ProcessOutputReader.readBounded(process.inputStream) }
+                    .getOrDefault("")
             }
             val errThread = Thread {
-                BufferedReader(InputStreamReader(process.errorStream)).use { reader ->
-                    var line = reader.readLine()
-                    while (line != null) {
-                        stderrBuilder.appendLine(line)
-                        line = reader.readLine()
-                    }
-                }
+                stderr = runCatching { ProcessOutputReader.readBounded(process.errorStream) }
+                    .getOrDefault("")
             }
 
             outThread.start()
@@ -53,7 +41,7 @@ class ShellUserService : IShellUserService.Stub() {
                 process.destroyForcibly()
                 outThread.join(1_000)
                 errThread.join(1_000)
-                return arrayOf("124", stdoutBuilder.toString().trim(), "Command timed out after 20s")
+                return arrayOf("124", stdout, "Command timed out after 20s")
             }
 
             outThread.join(2_000)
@@ -61,8 +49,8 @@ class ShellUserService : IShellUserService.Stub() {
 
             arrayOf(
                 process.exitValue().toString(),
-                stdoutBuilder.toString().trim(),
-                stderrBuilder.toString().trim(),
+                stdout,
+                stderr,
             )
         } catch (t: Throwable) {
             arrayOf("1", "", t.message ?: t.javaClass.simpleName)
