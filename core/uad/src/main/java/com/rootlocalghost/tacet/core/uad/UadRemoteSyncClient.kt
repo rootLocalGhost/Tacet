@@ -2,14 +2,16 @@ package com.rootlocalghost.tacet.core.uad
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import java.net.InetAddress
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
  * Optional manual GitHub sync client for Universal Android Debloat definitions.
- * Never runs automatically on startup and transmits zero telemetry.
+ * Never runs automatically on startup and sends zero telemetry.
  */
 @Singleton
 class UadRemoteSyncClient @Inject constructor(
@@ -24,17 +26,28 @@ class UadRemoteSyncClient @Inject constructor(
     suspend fun fetchLatestUadJson(url: String = UAD_NG_RAW_URL): Result<String> =
         withContext(Dispatchers.IO) {
             runCatching {
-                val trimmed = url.trim()
-                require(trimmed.startsWith("https://", ignoreCase = true)) {
-                    "Only HTTPS URLs are permitted for remote definition lists"
+                val parsedUrl = url.trim().toHttpUrlOrNull()
+                    ?: error("Invalid URL format")
+                require(parsedUrl.isHttps) {
+                    "Only HTTPS URLs are allowed for remote definition lists"
+                }
+                val host = parsedUrl.host
+                require(!isBlockedLocalHost(host)) {
+                    "Local or private network URLs are not allowed"
                 }
 
                 val request = Request.Builder()
-                    .url(trimmed)
+                    .url(parsedUrl)
                     .get()
                     .build()
 
                 okHttpClient.newCall(request).execute().use { response ->
+                    if (!response.request.url.isHttps) {
+                        error("Redirect downgraded connection from HTTPS")
+                    }
+                    if (isBlockedLocalHost(response.request.url.host)) {
+                        error("Redirect to local or private host is blocked")
+                    }
                     if (!response.isSuccessful) {
                         error("HTTP ${response.code}: ${response.message}")
                     }
@@ -52,4 +65,17 @@ class UadRemoteSyncClient @Inject constructor(
                 }
             }
         }
+
+    internal fun isBlockedLocalHost(host: String): Boolean {
+        val normalized = host.trim().lowercase()
+        if (normalized == "localhost" || normalized.endsWith(".local")) {
+            return true
+        }
+        val address = runCatching { InetAddress.getByName(normalized) }.getOrNull()
+            ?: return false
+        return address.isLoopbackAddress ||
+            address.isAnyLocalAddress ||
+            address.isLinkLocalAddress ||
+            address.isSiteLocalAddress
+    }
 }
