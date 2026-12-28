@@ -6,6 +6,17 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Single place to manage app versioning.
+// Update major, minor, or patch to change both versionName and versionCode.
+private object AppVersion {
+    const val MAJOR = 1
+    const val MINOR = 7
+    const val PATCH = 0
+
+    val name: String = "$MAJOR.$MINOR.$PATCH"
+    val code: Int = MAJOR * 10_000 + MINOR * 100 + PATCH
+}
+
 android {
     namespace = "com.rootlocalghost.tacet"
 
@@ -19,8 +30,8 @@ android {
         applicationId = "com.rootlocalghost.tacet"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.6.0"
+        versionCode = AppVersion.code
+        versionName = AppVersion.name
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -107,9 +118,8 @@ dependencies {
     // Shizuku Provider (also exposed cleanly to manifest & Application)
     implementation(libs.bundles.shizuku)
 
-    // Coil 3 (Off-thread async Drawable icon loading + memory cache)
+    // Coil 3 (Off-thread async Drawable icon loading + memory cache; local icons only)
     implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
 
     // Kotlinx
     implementation(libs.kotlinx.coroutines.android)
@@ -121,4 +131,13 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+}
+
+val syncChangelogAsset = tasks.register<Copy>("syncChangelogAsset") {
+    from(rootProject.layout.projectDirectory.file("CHANGELOG.md"))
+    into(layout.projectDirectory.dir("src/main/assets"))
+}
+
+tasks.named("preBuild") {
+    dependsOn(syncChangelogAsset)
 }

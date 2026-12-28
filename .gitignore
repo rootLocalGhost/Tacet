@@ -11,6 +11,9 @@ captures/
 *.dex
 *.class
 
+# Generated Assets (synced from root docs during build)
+app/src/main/assets/CHANGELOG.md
+
 # Local Configuration & Secrets
 local.properties
 *.jks
