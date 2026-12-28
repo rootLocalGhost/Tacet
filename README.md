@@ -66,7 +66,7 @@ Update all dependencies anytime with one command:
 
 - **v1.0.0** — First release with Shizuku IPC, UAD-ng rules, Room snapshots, and Material 3 Expressive UI.
 - **v1.5.0** — Hardened manual HTTPS sync, batch dependency checks, off-main-thread filtering/sorting, and filter sheet.
-- **v1.7.0** — Signature Lime theme (Light/Dark/Black), offline font presets, animated hero SVG, in-app changelog, bounded shell output reader, strict network security config, and centralized `AppVersion` block.
+- **v2.0.0** — Signature Lime theme (Light/Dark/Black), offline font presets, animated hero SVG, in-app changelog, bounded shell output reader, strict network security config, and centralized `AppVersion` block.
 
 ## 💬 Feedback & Contributing
 

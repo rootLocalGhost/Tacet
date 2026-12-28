@@ -1,6 +1,7 @@
 # Tacet Agent History
 
-## 2026-12-29 — v1.7.0 Production Polish
+## 2026-12-29 — v2.0.0 Major Release
+- Promoted release from `1.7.0` to `2.0.0` (`versionCode = 20000`) and tagged `v2.0.0`.
 - Audited `:app`, `:core:shizuku`, and `:core:uad` for bugs, security risks, and performance issues.
 - Removed obsolete `dev.tacet.debloater` Room schemas, `res/values/font_certs.xml`, and API 31+ dynamic-only splash overrides.
 - Removed unused `androidx-compose-ui-text-google-fonts` and `coil-network-okhttp` dependencies.

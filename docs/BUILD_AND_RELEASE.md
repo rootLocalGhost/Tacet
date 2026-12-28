@@ -10,8 +10,8 @@ Version numbers are managed in one place at the top of `app/build.gradle.kts`:
 
 ```kotlin
 private object AppVersion {
-    const val MAJOR = 1
-    const val MINOR = 7
+    const val MAJOR = 2
+    const val MINOR = 0
     const val PATCH = 0
 
     val name: String = "$MAJOR.$MINOR.$PATCH"

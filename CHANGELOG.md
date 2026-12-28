@@ -2,7 +2,7 @@
 
 All notable changes to Tacet are documented in this file.
 
-## [1.7.0] - 2026-12-29
+## [2.0.0] - 2026-12-29
 
 ### Added
 - Signature Lime theme as default with three modes: Light (`#F7F9F4`), Dark (`#0D110A`), and Black AMOLED (`#000000`), plus System follow.
