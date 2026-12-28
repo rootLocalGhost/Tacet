@@ -1,1 +1,0 @@
-Rootless, offline-first Android debloater powered by Shizuku and UAD-ng.
