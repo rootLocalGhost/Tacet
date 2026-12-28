@@ -42,10 +42,10 @@ class AppIconFetcher(
             pm.defaultActivityIcon
         }
 
-        // Rasterize vector icons off the main thread to avoid doing that work during scrolling.
+        // Rasterize vector icons off the main thread to avoid jank during scrolling.
         val targetPx = (48f * options.context.resources.displayMetrics.density)
             .toInt()
-            .coerceIn(96, 144)
+            .coerceIn(96, 192)
         val bitmap = drawable.toBitmap(
             width = targetPx,
             height = targetPx,
@@ -55,7 +55,7 @@ class AppIconFetcher(
         ImageFetchResult(
             image = bitmap.asImage(),
             isSampled = true,
-            dataSource = DataSource.MEMORY,
+            dataSource = DataSource.DISK,
         )
     }
 

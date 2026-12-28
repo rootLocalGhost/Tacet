@@ -70,7 +70,7 @@ object UadModule {
     @Singleton
     fun provideJson(): Json = Json {
         ignoreUnknownKeys = true
-        prettyPrint = true
+        prettyPrint = false
         isLenient = true
         coerceInputValues = true
         explicitNulls = false
