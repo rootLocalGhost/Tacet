@@ -1,5 +1,33 @@
 # Changelog
 
+All notable changes to Tacet are documented in this file.
+
+## [1.7.0] - 2026-12-29
+
+### Added
+- Signature Lime theme as default with three modes: Light (`#F7F9F4`), Dark (`#0D110A`), and Black AMOLED (`#000000`), plus System follow.
+- Dynamic Color toggle in Settings (off by default so the Lime theme stays primary).
+- Offline bundled fonts in `res/font`: `plus_jakarta_sans.ttf`, `inter.ttf`, and `jetbrains_mono.ttf`.
+- In-app font selector with three presets: Google Sans Rounded (default), Editorial Lime, and System Default.
+- In-app **What's New** screen synced directly from `CHANGELOG.md` at build time.
+- Centralized `AppVersion` block in `app/build.gradle.kts` to compute both `versionName` and `versionCode`.
+- Strict `network_security_config.xml` that blocks cleartext HTTP traffic across the app.
+- Shared bounded `ProcessOutputReader` utility and unit tests for output truncation and host validation.
+- Agent documentation under `.agents/GUIDE.md` and `.agents/HISTORY.md`.
+
+### Changed
+- Updated adaptive launcher icon, splash colors, and `TacetLogoMark` to the signature Lime palette across all API levels.
+- Redesigned `docs/assets/tacet-hero.svg` into a clean animated Lime banner with no version pill or clutter.
+- Hardened `UadRemoteSyncClient` to reject private/local hosts and HTTPS-to-HTTP redirects.
+- Switched Room/JSON serialization in `UadModule` to compact JSON (`prettyPrint = false`).
+- Improved `AppIconFetcher` to support crisp 192px icons on high-density displays and report `DataSource.DISK`.
+- Updated stable dependencies: Activity Compose `1.13.1`, AndroidX Core `1.20.0`, KSP `2.3.16`, and Version Catalog Update `1.1.3`.
+
+### Removed
+- Removed runtime Google Fonts dependency (`ui-text-google-fonts`) and `res/values/font_certs.xml`.
+- Removed unused `coil-network-okhttp` dependency (Tacet loads local app icons only).
+- Removed obsolete `dev.tacet.debloater` Room schema files and API 31+ dynamic-only splash overrides.
+
 ## [1.5.0] - 2026-12-10
 
 ### Changed

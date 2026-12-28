@@ -1,30 +1,59 @@
 # Build & Release
 
 ## Prerequisites
-- **JDK 25** (the configured Gradle daemon JVM; app source and bytecode target Java 17)
+- **JDK 25** (configured in `gradle/gradle-daemon-jvm.properties`; app bytecode targets Java 17)
 - **Android SDK** (`compileSdk 37`, `minSdk 26`, `targetSdk 37`)
 - **Gradle Wrapper** (`./gradlew` / `.\gradlew.bat`)
 
-## Local Development
+## Version Management
+Version numbers are managed in one place at the top of `app/build.gradle.kts`:
 
-```bash
-# Run all unit tests
-./gradlew :core:shizuku:testDebugUnitTest :core:uad:testDebugUnitTest
+```kotlin
+private object AppVersion {
+    const val MAJOR = 1
+    const val MINOR = 7
+    const val PATCH = 0
 
-# Compile debug Kotlin
-./gradlew :app:compileDebugKotlin
-
-# Build debug APK
-./gradlew :app:assembleDebug
+    val name: String = "$MAJOR.$MINOR.$PATCH"
+    val code: Int = MAJOR * 10_000 + MINOR * 100 + PATCH
+}
 ```
 
-Debug APKs are output to `app/build/outputs/apk/debug/`.
+Update `MAJOR`, `MINOR`, or `PATCH` to bump both `versionName` and `versionCode`.
 
-## Release Builds & Signing
+## Dependency Updates (One Command)
+Update `gradle/libs.versions.toml` with the latest stable versions:
 
-`app/build.gradle.kts` enables R8 minification (`isMinifyEnabled = true`), resource shrinking (`isShrinkResources = true`), and strips `dependenciesInfo` (`includeInApk = false`, `includeInBundle = false`) for clean, reproducible APKs.
+```bash
+./gradlew versionCatalogUpdate
+```
 
-Release signing reads the following environment variables when present:
+Check outdated libraries without changing files:
+
+```bash
+./gradlew dependencyUpdates -Drevision=release
+```
+
+## Verification & Release APK Build
+Tacet builds a **release APK only** (do not build an AAB).
+
+```bash
+# Run unit tests
+./gradlew :core:shizuku:testDebugUnitTest :core:uad:testDebugUnitTest
+
+# Run Android Lint
+./gradlew :app:lintRelease
+
+# Build release APK
+./gradlew :app:assembleRelease
+```
+
+Release APKs are written to `app/build/outputs/apk/release/`.
+
+## Release Signing
+`app/build.gradle.kts` enables R8 minification (`isMinifyEnabled = true`), resource shrinking (`isShrinkResources = true`), and disables embedded dependency metadata (`dependenciesInfo`).
+
+Set these environment variables to produce a signed release APK:
 
 | Environment Variable | Description |
 |---|---|
@@ -33,13 +62,8 @@ Release signing reads the following environment variables when present:
 | `TACET_KEY_ALIAS` | Signing key alias |
 | `TACET_KEY_PASSWORD` | Key password |
 
-Build a release APK locally:
+If `TACET_KEYSTORE_PATH` is not set, Gradle produces an unsigned release APK.
 
-```bash
-./gradlew :app:assembleRelease
-```
-
-## CI/CD & Orion Store Packaging
-- **CI (`.github/workflows/ci.yml`)**: Runs unit tests, Kotlin compilation, and debug APK assembly on every push and pull request.
-- **Release (`.github/workflows/release.yml`)**: Triggers on `v*` tags (e.g., `v1.0.0`), decodes the signing keystore from GitHub Secrets (if configured), builds `:app:assembleRelease`, cleans up temporary keystore files, generates `SHA256SUMS.txt`, and publishes a GitHub Release.
-- **Fastlane / Orion Store**: Metadata lives under `fastlane/metadata/android/en-US/` (`title.txt`, `short_description.txt`, `full_description.txt`, and `changelogs/<versionCode>.txt`).
+## CI/CD Workflows
+- **CI (`.github/workflows/ci.yml`)**: Runs unit tests, Kotlin compile, and APK assembly on pushes and pull requests.
+- **Release (`.github/workflows/release.yml`)**: Triggers on `v*` tags, decodes the keystore from GitHub Secrets (when configured), runs `:app:assembleRelease`, writes `SHA256SUMS.txt`, and publishes a GitHub Release.
