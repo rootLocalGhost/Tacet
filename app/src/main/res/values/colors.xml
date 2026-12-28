@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Fallback tokens for API 26–30; API 31+ uses system Material You colors in values-v31 -->
-    <color name="tacet_splash_background">#F6FAFC</color>
-    <color name="tacet_logo_bg_start">#B6EAFF</color>
-    <color name="tacet_logo_bg_end">#CFE6F1</color>
-    <color name="tacet_logo_ring">#0083A1</color>
-    <color name="tacet_logo_primary">#00677F</color>
-    <color name="tacet_logo_secondary">#5A5B7E</color>
+    <!-- Signature Tacet Lime Light splash & logo tokens -->
+    <color name="tacet_splash_background">#F7F9F4</color>
+    <color name="tacet_logo_bg_start">#E9F9C6</color>
+    <color name="tacet_logo_bg_end">#EFF4E8</color>
+    <color name="tacet_logo_ring">#3B6300</color>
+    <color name="tacet_logo_primary">#141F0D</color>
+    <color name="tacet_logo_secondary">#3B6300</color>
 
-    <!-- Static launcher icon palette (high-contrast Ocean-Obsidian & Luminous Cyan) -->
-    <color name="tacet_icon_bg_start">#09232E</color>
-    <color name="tacet_icon_bg_end">#004D61</color>
-    <color name="tacet_icon_bg_halo">#124254</color>
-    <color name="tacet_icon_ring">#38C6EC</color>
-    <color name="tacet_icon_primary">#B6EAFF</color>
-    <color name="tacet_icon_secondary">#E2E2FF</color>
+    <!-- Static adaptive launcher icon palette (deep forest obsidian + electric lime) -->
+    <color name="tacet_icon_bg_start">#0D110A</color>
+    <color name="tacet_icon_bg_end">#1F2918</color>
+    <color name="tacet_icon_bg_halo">#253614</color>
+    <color name="tacet_icon_ring">#9DB08E</color>
+    <color name="tacet_icon_primary">#F1F6EA</color>
+    <color name="tacet_icon_secondary">#C3FF38</color>
 </resources>

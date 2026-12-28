@@ -33,10 +33,10 @@ fun TacetLogoMark(
     badgeMorph: Float = 0.42f,
     badgeRotationDeg: Float = 0f,
     badgeColor: Color = MaterialTheme.colorScheme.primaryContainer,
-    badgeStrokeColor: Color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.08f),
-    ringColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f),
-    barsColor: Color = MaterialTheme.colorScheme.primary,
-    slashColor: Color = MaterialTheme.colorScheme.tertiary,
+    badgeStrokeColor: Color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.14f),
+    ringColor: Color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.68f),
+    barsColor: Color = MaterialTheme.colorScheme.onSurface,
+    slashColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
 ) {
     Canvas(modifier = modifier) {
         val minDim = size.minDimension

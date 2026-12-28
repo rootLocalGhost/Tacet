@@ -5,20 +5,20 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Deep Ocean-Obsidian base -->
+    <!-- Deep forest obsidian base (#0D110A) -->
     <path
         android:fillColor="@color/tacet_icon_bg_start"
         android:pathData="M0,0h108v108h-108z" />
 
-    <!-- Rich Tacet teal tonal wave -->
+    <!-- Elevated tonal wave (#1F2918) -->
     <path
-        android:fillAlpha="0.72"
+        android:fillAlpha="0.88"
         android:fillColor="@color/tacet_icon_bg_end"
         android:pathData="M0,108 L108,108 L108,28 C82,42 66,76 0,88 Z" />
 
-    <!-- Subtle central tonal halo for depth -->
+    <!-- Soft lime halo (#253614) -->
     <path
-        android:fillAlpha="0.45"
+        android:fillAlpha="0.65"
         android:fillColor="@color/tacet_icon_bg_halo"
         android:pathData="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
 </vector>
