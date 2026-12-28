@@ -13,9 +13,9 @@ All notable changes to Tacet are documented in this file.
 - Centralized `AppVersion` block in `app/build.gradle.kts` to compute both `versionName` and `versionCode`.
 - Strict `network_security_config.xml` that blocks cleartext HTTP traffic across the app.
 - Shared bounded `ProcessOutputReader` utility and unit tests for output truncation and host validation.
-- Agent documentation under `.agents/GUIDE.md` and `.agents/HISTORY.md`.
 
 ### Changed
+- Changed project license from PolyForm Noncommercial License 1.0.0 to GNU Affero General Public License v3.0 (AGPL-3.0).
 - Updated adaptive launcher icon, splash colors, and `TacetLogoMark` to the signature Lime palette across all API levels.
 - Redesigned `docs/assets/tacet-hero.svg` into a clean animated Lime banner with no version pill or clutter.
 - Hardened `UadRemoteSyncClient` to reject private/local hosts and HTTPS-to-HTTP redirects.
