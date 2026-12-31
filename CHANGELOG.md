@@ -2,6 +2,20 @@
 
 All notable changes to Tacet are documented in this file.
 
+## [2.1.0] - 2026-12-31
+
+### Added
+- Context-aware batch **Unfreeze** and **Restore (Reinstall)** actions in `ExpressiveFloatingToolbar` when frozen or uninstalled packages are selected.
+- One-tap **Copy package name** button with inline checkmark feedback in `PackageDetailSheet`.
+- Keyboard `ImeAction.Search` support, live matching package count in the top app bar subtitle, and a **Clear search & filters** button in the empty state.
+- `BackHandler` now clears an active search query before exiting when no packages are selected.
+
+### Fixed
+- Fixed the search bar only keeping the first character / dropping keystrokes by binding `TextField` to a synchronous `searchQuery: StateFlow<String>` while keeping the 150 ms debounce strictly for background filtering and sorting.
+- Fixed batch actions and preset exports silently dropping selected packages that were outside the current filter/search view.
+- Fixed SAF JSON export falsely showing "Export Saved" if `openOutputStream(uri)` returns `null`.
+- Updated the search bar placeholder to `"Search apps, packages, categories..."`.
+
 ## [2.0.0] - 2026-12-29
 
 ### Added

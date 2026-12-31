@@ -43,6 +43,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Clear
@@ -96,12 +98,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -128,7 +132,9 @@ private val IdlePackageRowShape = RoundedCornerShape(16.dp)
 @Composable
 fun PackageListScreen(
     state: DebloaterUiState,
+    searchQuery: String,
     onSearchQueryChanged: (String) -> Unit,
+    onClearSearchAndFilters: () -> Unit,
     onFilterTabSelected: (PackageFilterTab) -> Unit,
     onRiskFilterSelected: (RemovalTier?) -> Unit,
     onSortOrderSelected: (PackageSortOrder) -> Unit,
@@ -153,10 +159,16 @@ fun PackageListScreen(
     modifier: Modifier = Modifier,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val focusManager = LocalFocusManager.current
     var showFilterSheet by remember { mutableStateOf(false) }
 
-    BackHandler(enabled = state.selectedPackages.isNotEmpty()) {
-        onClearSelection()
+    BackHandler(enabled = state.selectedPackages.isNotEmpty() || searchQuery.isNotEmpty()) {
+        if (state.selectedPackages.isNotEmpty()) {
+            onClearSelection()
+        } else {
+            onSearchQueryChanged("")
+            focusManager.clearFocus()
+        }
     }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -179,10 +191,13 @@ fun PackageListScreen(
                     },
                     subtitle = {
                         Text(
-                            text = if (state.selectedPackages.isNotEmpty()) {
-                                "Tap icon to inspect • Tap row to toggle"
-                            } else {
-                                "Silence the bloat • ${state.packages.size} packages"
+                            text = when {
+                                state.selectedPackages.isNotEmpty() ->
+                                    "Tap icon to inspect • Tap row to toggle"
+                                searchQuery.isNotBlank() ->
+                                    "${state.packages.size} matching packages"
+                                else ->
+                                    "Silence the bloat • ${state.packages.size} packages"
                             },
                             style = MaterialTheme.typography.labelLarge,
                         )
@@ -234,14 +249,14 @@ fun PackageListScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         TextField(
-                            value = state.searchQuery,
+                            value = searchQuery,
                             onValueChange = onSearchQueryChanged,
-                            placeholder = { Text("Search...!") },
+                            placeholder = { Text("Search apps, packages, categories...") },
                             leadingIcon = {
                                 Icon(Icons.Rounded.Search, contentDescription = null)
                             },
                             trailingIcon = {
-                                if (state.searchQuery.isNotEmpty()) {
+                                if (searchQuery.isNotEmpty()) {
                                     IconButton(
                                         onClick = { onSearchQueryChanged("") },
                                         shapes = IconButtonDefaults.shapes(),
@@ -251,6 +266,10 @@ fun PackageListScreen(
                                 }
                             },
                             singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            keyboardActions = KeyboardActions(
+                                onSearch = { focusManager.clearFocus() },
+                            ),
                             shape = CircleShape,
                             colors = TextFieldDefaults.colors(
                                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -366,6 +385,11 @@ fun PackageListScreen(
                                             Text("Show Unclassified Packages")
                                         }
                                     }
+                                    if (searchQuery.isNotBlank() || state.activeFilterCount > 0) {
+                                        TextButton(onClick = onClearSearchAndFilters) {
+                                            Text("Clear search & filters")
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -393,7 +417,12 @@ fun PackageListScreen(
 
         ExpressiveFloatingToolbar(
             selectedCount = state.selectedPackages.size,
+            hasSelectedActive = state.hasSelectedActive,
+            hasSelectedFrozen = state.hasSelectedFrozen,
+            hasSelectedUninstalled = state.hasSelectedUninstalled,
             onFreezeSelected = { onRequestBatchAction(PackageActionType.DISABLE_FREEZE) },
+            onUnfreezeSelected = { onRequestBatchAction(PackageActionType.ENABLE_UNFREEZE) },
+            onRestoreSelected = { onRequestBatchAction(PackageActionType.REINSTALL_USER_0) },
             onUninstallSelected = { onRequestBatchAction(PackageActionType.UNINSTALL_USER_0) },
             onExportPreset = onExportSelectedPreset,
             onSelectAll = onSelectAllFiltered,

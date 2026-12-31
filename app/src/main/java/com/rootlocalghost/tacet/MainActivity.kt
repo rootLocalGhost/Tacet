@@ -252,7 +252,9 @@ private fun TacetNavHost(
         pendingSafJsonContent = null
         if (uri != null && content != null) {
             runCatching {
-                context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { writer ->
+                val stream = context.contentResolver.openOutputStream(uri)
+                    ?: error("Unable to open destination file")
+                stream.bufferedWriter().use { writer ->
                     writer.write(content)
                 }
             }.onSuccess {
@@ -445,9 +447,12 @@ private fun TacetNavHost(
 
                 entry<PackagesRoute> {
                     val state by mainViewModel.uiState.collectAsStateWithLifecycle()
+                    val searchQuery by mainViewModel.searchQuery.collectAsStateWithLifecycle()
                     PackageListScreen(
                         state = state,
+                        searchQuery = searchQuery,
                         onSearchQueryChanged = mainViewModel::onSearchQueryChanged,
+                        onClearSearchAndFilters = mainViewModel::onClearSearchAndFilters,
                         onFilterTabSelected = mainViewModel::onFilterTabSelected,
                         onRiskFilterSelected = mainViewModel::onRiskFilterSelected,
                         onSortOrderSelected = mainViewModel::onSortOrderSelected,

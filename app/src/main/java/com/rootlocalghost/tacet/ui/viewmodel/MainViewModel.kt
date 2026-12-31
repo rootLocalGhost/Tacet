@@ -55,6 +55,9 @@ data class DebloaterUiState(
     val inspectedPermissionCount: Int? = null,
     val isInspectingDependencies: Boolean = false,
     val pendingConfirmation: PendingDestructiveConfirmation? = null,
+    val hasSelectedActive: Boolean = false,
+    val hasSelectedFrozen: Boolean = false,
+    val hasSelectedUninstalled: Boolean = false,
 ) {
     val searchQuery: String get() = filterState.searchQuery
     val selectedTab: PackageFilterTab get() = filterState.selectedTab
@@ -106,11 +109,15 @@ class MainViewModel @Inject constructor(
     private val preferencesRepository: UserPreferencesRepository,
 ) : ViewModel() {
 
-    private val searchQuery = MutableStateFlow("")
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery
     private val selectedTab = MutableStateFlow(PackageFilterTab.ALL)
     private val selectedRiskFilter = MutableStateFlow<RemovalTier?>(null)
     private val sortOrder = MutableStateFlow(PackageSortOrder.RISK_TIER)
     private val selectedPackages = MutableStateFlow<Set<String>>(emptySet())
+
+    @Volatile
+    private var allPackagesCache: List<DebloatPackageItem> = emptyList()
 
     private val isLoading = MutableStateFlow(true)
     private val isBusyAction = MutableStateFlow(false)
@@ -128,7 +135,7 @@ class MainViewModel @Inject constructor(
 
     @OptIn(FlowPreview::class)
     private val filterStateFlow = combine(
-        searchQuery.debounce(150),
+        _searchQuery.debounce(150),
         selectedTab,
         selectedRiskFilter,
         sortOrder,
@@ -192,6 +199,7 @@ class MainViewModel @Inject constructor(
         Triple(allPackages, Triple(privilege, rootEnabled, lastSync), filters)
     }.combine(sheetInputs) { base, sheet ->
         val (allPackages, privBundle, filters) = base
+        allPackagesCache = allPackages
         val (privilege, rootEnabled, lastSync) = privBundle
 
         val scopePackages = if (filters.showSystemOnly) {
@@ -272,6 +280,12 @@ class MainViewModel @Inject constructor(
             }
         }
 
+        val selectedItems = if (sheet.selectedPackages.isEmpty()) {
+            emptyList()
+        } else {
+            allPackages.filter { it.packageName in sheet.selectedPackages }
+        }
+
         DebloaterUiState(
             isLoading = sheet.isLoading,
             isBusyAction = sheet.isBusyAction,
@@ -289,6 +303,9 @@ class MainViewModel @Inject constructor(
             inspectedPermissionCount = sheet.inspectedPermissionCount,
             isInspectingDependencies = sheet.isInspectingDependencies,
             pendingConfirmation = sheet.pendingConfirmation,
+            hasSelectedActive = selectedItems.any { it.isInstalledForUser0 && it.isEnabled },
+            hasSelectedFrozen = selectedItems.any { it.isInstalledForUser0 && !it.isEnabled },
+            hasSelectedUninstalled = selectedItems.any { !it.isInstalledForUser0 },
         )
     }.flowOn(Dispatchers.Default).stateIn(
         scope = viewModelScope,
@@ -310,7 +327,19 @@ class MainViewModel @Inject constructor(
     }
 
     fun onSearchQueryChanged(query: String) {
-        searchQuery.value = query
+        _searchQuery.value = query
+    }
+
+    fun onClearSearchAndFilters() {
+        _searchQuery.value = ""
+        selectedRiskFilter.value = null
+        sortOrder.value = PackageSortOrder.RISK_TIER
+        selectedTab.value = PackageFilterTab.ALL
+        viewModelScope.launch {
+            preferencesRepository.setShowSystemOnly(false)
+            preferencesRepository.setShowUninstalledOrDisabled(true)
+            preferencesRepository.setShowUncategorized(true)
+        }
     }
 
     fun onFilterTabSelected(tab: PackageFilterTab) {
@@ -500,8 +529,17 @@ class MainViewModel @Inject constructor(
             return
         }
         val selectedNames = selectedPackages.value
-        val targets = uiState.value.packages.filter { it.packageName in selectedNames }
+        val sourcePackages = allPackagesCache.ifEmpty { uiState.value.packages }
+        val targets = sourcePackages.filter { it.packageName in selectedNames }
         if (targets.isEmpty()) return
+
+        val isDestructive = action == PackageActionType.UNINSTALL_USER_0 ||
+            action == PackageActionType.DISABLE_FREEZE
+
+        if (!isDestructive) {
+            executeBatch(targets, action)
+            return
+        }
 
         viewModelScope.launch {
             isBusyAction.value = true
@@ -552,7 +590,8 @@ class MainViewModel @Inject constructor(
 
     fun onExportSelectedAsPreset() {
         val selectedNames = selectedPackages.value
-        val targets = uiState.value.packages.filter { it.packageName in selectedNames }
+        val sourcePackages = allPackagesCache.ifEmpty { uiState.value.packages }
+        val targets = sourcePackages.filter { it.packageName in selectedNames }
         if (targets.isEmpty()) return
         viewModelScope.launch {
             val profile: DebloatPresetProfile = packageRepository.savePresetFromSelection(
@@ -634,6 +673,8 @@ class MainViewModel @Inject constructor(
             val title = when {
                 fail > 0 && ok == 0 -> "Batch Action Failed"
                 action == PackageActionType.DISABLE_FREEZE -> "Batch Freeze Complete"
+                action == PackageActionType.ENABLE_UNFREEZE -> "Batch Unfreeze Complete"
+                action == PackageActionType.REINSTALL_USER_0 -> "Batch Restore Complete"
                 else -> "Batch Silence Complete"
             }
             val summary = if (fail == 0) {

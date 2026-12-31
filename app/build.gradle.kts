@@ -10,7 +10,7 @@ plugins {
 // Update major, minor, or patch to change both versionName and versionCode.
 private object AppVersion {
     const val MAJOR = 2
-    const val MINOR = 0
+    const val MINOR = 1
     const val PATCH = 0
 
     val name: String = "$MAJOR.$MINOR.$PATCH"

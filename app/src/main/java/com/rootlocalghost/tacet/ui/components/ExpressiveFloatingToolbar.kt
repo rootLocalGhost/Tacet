@@ -18,6 +18,8 @@ import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -40,13 +42,21 @@ import com.rootlocalghost.tacet.ui.theme.TacetMotion
 @Composable
 fun ExpressiveFloatingToolbar(
     selectedCount: Int,
+    hasSelectedActive: Boolean,
+    hasSelectedFrozen: Boolean,
+    hasSelectedUninstalled: Boolean,
     onFreezeSelected: () -> Unit,
+    onUnfreezeSelected: () -> Unit,
+    onRestoreSelected: () -> Unit,
     onUninstallSelected: () -> Unit,
     onExportPreset: () -> Unit,
     onSelectAll: () -> Unit,
     onClearSelection: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val showRestorePrimary = hasSelectedUninstalled && !hasSelectedActive && !hasSelectedFrozen
+    val showUnfreezePrimary = hasSelectedFrozen && !hasSelectedActive && !hasSelectedUninstalled
+
     AnimatedVisibility(
         visible = selectedCount > 0,
         modifier = modifier,
@@ -70,11 +80,23 @@ fun ExpressiveFloatingToolbar(
             colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
             floatingActionButton = {
                 FloatingToolbarDefaults.VibrantFloatingActionButton(
-                    onClick = onUninstallSelected,
+                    onClick = when {
+                        showRestorePrimary -> onRestoreSelected
+                        showUnfreezePrimary -> onUnfreezeSelected
+                        else -> onUninstallSelected
+                    },
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.DeleteForever,
-                        contentDescription = "Uninstall selected packages",
+                        imageVector = when {
+                            showRestorePrimary -> Icons.Rounded.RestoreFromTrash
+                            showUnfreezePrimary -> Icons.Rounded.PlayArrow
+                            else -> Icons.Rounded.DeleteForever
+                        },
+                        contentDescription = when {
+                            showRestorePrimary -> "Restore selected packages"
+                            showUnfreezePrimary -> "Unfreeze selected packages"
+                            else -> "Uninstall selected packages"
+                        },
                     )
                 }
             },
@@ -97,19 +119,55 @@ fun ExpressiveFloatingToolbar(
 
                     Spacer(Modifier.width(2.dp))
 
-                    FilledTonalIconButton(
-                        onClick = onFreezeSelected,
-                        shapes = IconButtonDefaults.shapes(),
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                        ),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.AcUnit,
-                            contentDescription = "Freeze selected packages",
-                            modifier = Modifier.size(20.dp),
-                        )
+                    if (hasSelectedActive) {
+                        FilledTonalIconButton(
+                            onClick = onFreezeSelected,
+                            shapes = IconButtonDefaults.shapes(),
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                contentColor = MaterialTheme.colorScheme.onSurface,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.AcUnit,
+                                contentDescription = "Freeze selected packages",
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
+
+                    if (hasSelectedFrozen && !showUnfreezePrimary) {
+                        FilledTonalIconButton(
+                            onClick = onUnfreezeSelected,
+                            shapes = IconButtonDefaults.shapes(),
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                contentColor = MaterialTheme.colorScheme.onSurface,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayArrow,
+                                contentDescription = "Unfreeze selected packages",
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
+
+                    if (hasSelectedUninstalled && !showRestorePrimary) {
+                        FilledTonalIconButton(
+                            onClick = onRestoreSelected,
+                            shapes = IconButtonDefaults.shapes(),
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                contentColor = MaterialTheme.colorScheme.onSurface,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.RestoreFromTrash,
+                                contentDescription = "Restore selected packages",
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
 
                     IconButton(
