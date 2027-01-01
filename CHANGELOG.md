@@ -2,6 +2,11 @@
 
 All notable changes to Tacet are documented in this file.
 
+## [2.2.1] - 2027-01-01
+
+### Fixed
+- Shortened the search bar placeholder to `"Search apps..."` and enforced `maxLines = 1` with `TextOverflow.Ellipsis` so the search bar never wraps onto multiple lines or expands vertically on narrow screens.
+
 ## [2.2.0] - 2027-01-01
 
 ### Added

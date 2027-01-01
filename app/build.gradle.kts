@@ -11,7 +11,7 @@ plugins {
 private object AppVersion {
     const val MAJOR = 2
     const val MINOR = 2
-    const val PATCH = 0
+    const val PATCH = 1
 
     val name: String = "$MAJOR.$MINOR.$PATCH"
     val code: Int = MAJOR * 10_000 + MINOR * 100 + PATCH
