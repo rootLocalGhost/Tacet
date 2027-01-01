@@ -20,7 +20,7 @@
     "sourceName": "rootLocalGhost Apps"
   },
   {
-    "id": "com.example.papers",
+    "id": "com.rootlocalghost.papers",
     "listCategory": "rootLocalGhost",
     "description": "Papers — Privacy-first local document viewer and high-DPI page-to-image converter (rootLocalGhost).",
     "removalTier": "Developer",
@@ -53,6 +53,16 @@
     "id": "com.rootlocalghost.rook",
     "listCategory": "rootLocalGhost",
     "description": "Rook! — Android chess analyzer with PGN import and embedded Stockfish NNUE engine (rootLocalGhost).",
+    "removalTier": "Developer",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["rootLocalGhost", "Open Source", "Developer"],
+    "sourceName": "rootLocalGhost Apps"
+  },
+    {
+    "id": "com.rootlocalghost.airmic",
+    "listCategory": "rootLocalGhost",
+    "description": "AirMic - Connect your Android Phone as a Low-latency Wi-Fi wireless microphone to your PC (rootLocalGhost).",
     "removalTier": "Developer",
     "dependencies": [],
     "neededBy": [],
