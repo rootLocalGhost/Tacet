@@ -251,7 +251,13 @@ fun PackageListScreen(
                         TextField(
                             value = searchQuery,
                             onValueChange = onSearchQueryChanged,
-                            placeholder = { Text("Search apps, packages, categories...") },
+                            placeholder = {
+                                Text(
+                                    text = "Search apps...",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
                             leadingIcon = {
                                 Icon(Icons.Rounded.Search, contentDescription = null)
                             },
