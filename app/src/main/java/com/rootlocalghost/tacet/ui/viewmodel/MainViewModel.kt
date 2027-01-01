@@ -9,6 +9,7 @@ import com.rootlocalghost.tacet.core.shizuku.model.PackageActionType
 import com.rootlocalghost.tacet.core.shizuku.model.PackageOperationResult
 import com.rootlocalghost.tacet.core.shizuku.model.PrivilegeStatus
 import com.rootlocalghost.tacet.core.uad.PackageRepository
+import com.rootlocalghost.tacet.core.uad.PackageSearchIndex
 import com.rootlocalghost.tacet.core.uad.UserPreferencesRepository
 import com.rootlocalghost.tacet.core.uad.model.DebloatPackageItem
 import com.rootlocalghost.tacet.core.uad.model.DebloatPresetProfile
@@ -27,6 +28,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -133,9 +135,13 @@ class MainViewModel @Inject constructor(
     private val _events = Channel<DebloaterEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    private val searchIndexFlow = packageRepository.packagesFlow
+        .map { packages -> packages to PackageSearchIndex.build(packages) }
+        .flowOn(Dispatchers.Default)
+
     @OptIn(FlowPreview::class)
     private val filterStateFlow = combine(
-        _searchQuery.debounce(150),
+        _searchQuery.debounce(40),
         selectedTab,
         selectedRiskFilter,
         sortOrder,
@@ -190,88 +196,23 @@ class MainViewModel @Inject constructor(
     }
 
     val uiState: StateFlow<DebloaterUiState> = combine(
-        packageRepository.packagesFlow,
+        searchIndexFlow,
         shizukuManager.privilegeStatus,
         preferencesRepository.rootFallbackEnabled,
         preferencesRepository.lastUadSyncEpochMs,
         filterStateFlow,
-    ) { allPackages, privilege, rootEnabled, lastSync, filters ->
-        Triple(allPackages, Triple(privilege, rootEnabled, lastSync), filters)
+    ) { packagesAndIndex, privilege, rootEnabled, lastSync, filters ->
+        Triple(packagesAndIndex, Triple(privilege, rootEnabled, lastSync), filters)
     }.combine(sheetInputs) { base, sheet ->
-        val (allPackages, privBundle, filters) = base
+        val (packagesAndIndex, privBundle, filters) = base
+        val (allPackages, searchIndex) = packagesAndIndex
         allPackagesCache = allPackages
         val (privilege, rootEnabled, lastSync) = privBundle
 
-        val scopePackages = if (filters.showSystemOnly) {
-            allPackages.filter { it.isSystemApp }
-        } else {
-            allPackages
-        }
-
-        val unclassifiedCount = scopePackages.count { it.removalTier == RemovalTier.UNKNOWN }
-
-        val allTabBase = scopePackages.filter { item ->
-            val passesInstallState = filters.showUninstalledOrDisabled ||
-                (item.isInstalledForUser0 && item.isEnabled)
-            val passesClassification = filters.showUncategorized ||
-                filters.selectedRiskFilter == RemovalTier.UNKNOWN ||
-                item.removalTier != RemovalTier.UNKNOWN
-            passesInstallState && passesClassification
-        }
-
-        val counts = mapOf(
-            PackageFilterTab.ALL to allTabBase.size,
-            PackageFilterTab.RECOMMENDED to scopePackages.count {
-                it.removalTier == RemovalTier.RECOMMENDED && it.isInstalledForUser0 && it.isEnabled
-            },
-            PackageFilterTab.DISABLED to scopePackages.count {
-                it.isInstalledForUser0 && !it.isEnabled
-            },
-            PackageFilterTab.UNINSTALLED to scopePackages.count {
-                !it.isInstalledForUser0
-            },
-        )
-
-        val q = filters.searchQuery.trim().lowercase()
-        val filtered = scopePackages.filter { item ->
-            val matchesTab = when (filters.selectedTab) {
-                PackageFilterTab.ALL -> {
-                    val passesInstallState = filters.showUninstalledOrDisabled ||
-                        (item.isInstalledForUser0 && item.isEnabled)
-                    val passesClassification = filters.showUncategorized ||
-                        filters.selectedRiskFilter == RemovalTier.UNKNOWN ||
-                        item.removalTier != RemovalTier.UNKNOWN
-                    passesInstallState && passesClassification
-                }
-
-                PackageFilterTab.RECOMMENDED ->
-                    item.removalTier == RemovalTier.RECOMMENDED && item.isInstalledForUser0 && item.isEnabled
-
-                PackageFilterTab.DISABLED -> item.isInstalledForUser0 && !item.isEnabled
-
-                PackageFilterTab.UNINSTALLED -> !item.isInstalledForUser0
-            }
-            val matchesTier = filters.selectedRiskFilter == null || item.removalTier == filters.selectedRiskFilter
-            val matchesQuery = q.isEmpty() ||
-                item.appLabel.lowercase().contains(q) ||
-                item.packageName.lowercase().contains(q) ||
-                item.listCategory.lowercase().contains(q) ||
-                item.classifiedBySourceName.lowercase().contains(q)
-            matchesTab && matchesTier && matchesQuery
-        }.sortedWith(
-            when (filters.sortOrder) {
-                PackageSortOrder.RISK_TIER ->
-                    compareBy<DebloatPackageItem> { it.removalTier.sortPriority }
-                        .thenBy { it.appLabel.lowercase() }
-
-                PackageSortOrder.APP_NAME ->
-                    compareBy<DebloatPackageItem> { it.appLabel.lowercase() }
-                        .thenBy { it.packageName }
-
-                PackageSortOrder.PACKAGE_NAME ->
-                    compareBy { it.packageName }
-            },
-        )
+        val queryResult = searchIndex.query(filters)
+        val filtered = queryResult.filtered
+        val counts = queryResult.tabCounts
+        val unclassifiedCount = queryResult.unclassifiedCount
 
         val resolvedInspected = sheet.inspectedPackageName?.let { name ->
             allPackages.firstOrNull { it.packageName == name }?.let { pkg ->
@@ -501,6 +442,7 @@ class MainViewModel @Inject constructor(
 
             val requiresSlideConfirm = item.removalTier == RemovalTier.UNSAFE ||
                 item.removalTier == RemovalTier.EXPERT ||
+                item.removalTier == RemovalTier.DEVELOPER ||
                 report.requiresElevatedConfirmation
 
             if (requiresSlideConfirm) {
@@ -556,6 +498,7 @@ class MainViewModel @Inject constructor(
             val hasHighRisk = targets.any {
                 it.removalTier == RemovalTier.UNSAFE ||
                     it.removalTier == RemovalTier.EXPERT ||
+                    it.removalTier == RemovalTier.DEVELOPER ||
                     it.removalTier == RemovalTier.UNKNOWN
             }
 

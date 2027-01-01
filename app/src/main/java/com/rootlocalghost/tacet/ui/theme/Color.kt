@@ -168,6 +168,7 @@ data class RiskTierColors(
     val advanced: RiskTierPalette,
     val expert: RiskTierPalette,
     val unsafe: RiskTierPalette,
+    val developer: RiskTierPalette,
     val unknown: RiskTierPalette,
 ) {
     fun forTier(tier: RemovalTier): RiskTierPalette = when (tier) {
@@ -175,6 +176,7 @@ data class RiskTierColors(
         RemovalTier.ADVANCED -> advanced
         RemovalTier.EXPERT -> expert
         RemovalTier.UNSAFE -> unsafe
+        RemovalTier.DEVELOPER -> developer
         RemovalTier.UNKNOWN -> unknown
     }
 }
@@ -202,6 +204,11 @@ fun ColorScheme.toRiskTierColors(
         container = errorContainer,
         onContainer = onErrorContainer,
         border = semantic.danger,
+    ),
+    developer = RiskTierPalette(
+        container = if (isDark) Color(0xFF0E2F38) else Color(0xFFE0F4F8),
+        onContainer = if (isDark) Color(0xFF5EEAD4) else Color(0xFF0F766E),
+        border = if (isDark) Color(0xFF2DD4BF).copy(alpha = 0.55f) else Color(0xFF0D9488).copy(alpha = 0.50f),
     ),
     unknown = RiskTierPalette(
         container = surfaceContainerHigh,

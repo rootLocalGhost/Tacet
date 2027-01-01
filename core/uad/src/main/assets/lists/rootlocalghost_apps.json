@@ -1,0 +1,62 @@
+[
+  {
+    "id": "com.arca.expressive",
+    "listCategory": "rootLocalGhost",
+    "description": "Arca — High-performance, offline-first archive engine and file manager for Android with a Rust JNI native core (rootLocalGhost).",
+    "removalTier": "Developer",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["rootLocalGhost", "Open Source", "Developer"],
+    "sourceName": "rootLocalGhost Apps"
+  },
+  {
+    "id": "com.rootlocalghost.speech",
+    "listCategory": "rootLocalGhost",
+    "description": "Speech — Recording and transcription app crafted with Material 3 Expressive UI (rootLocalGhost).",
+    "removalTier": "Developer",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["rootLocalGhost", "Open Source", "Developer"],
+    "sourceName": "rootLocalGhost Apps"
+  },
+  {
+    "id": "com.example.papers",
+    "listCategory": "rootLocalGhost",
+    "description": "Papers — Privacy-first local document viewer and high-DPI page-to-image converter (rootLocalGhost).",
+    "removalTier": "Developer",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["rootLocalGhost", "Open Source", "Developer"],
+    "sourceName": "rootLocalGhost Apps"
+  },
+  {
+    "id": "com.rootlocalghost.finflow",
+    "listCategory": "rootLocalGhost",
+    "description": "FinFlow — Offline-first, open-source Android personal finance companion (rootLocalGhost).",
+    "removalTier": "Developer",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["rootLocalGhost", "Open Source", "Developer"],
+    "sourceName": "rootLocalGhost Apps"
+  },
+  {
+    "id": "com.rootlocalghost.metashred",
+    "listCategory": "rootLocalGhost",
+    "description": "MetaShred — Privacy-first, zero-knowledge metadata shredder for images, videos, and audio (rootLocalGhost).",
+    "removalTier": "Developer",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["rootLocalGhost", "Open Source", "Developer"],
+    "sourceName": "rootLocalGhost Apps"
+  },
+  {
+    "id": "com.rootlocalghost.rook",
+    "listCategory": "rootLocalGhost",
+    "description": "Rook! — Android chess analyzer with PGN import and embedded Stockfish NNUE engine (rootLocalGhost).",
+    "removalTier": "Developer",
+    "dependencies": [],
+    "neededBy": [],
+    "labels": ["rootLocalGhost", "Open Source", "Developer"],
+    "sourceName": "rootLocalGhost Apps"
+  }
+]

@@ -13,7 +13,8 @@ enum class RemovalTier(
     ADVANCED("Advanced", 1, 2),
     EXPERT("Expert", 2, 3),
     UNSAFE("Unsafe", 3, 4),
-    UNKNOWN("Unclassified", 4, 0);
+    DEVELOPER("Developer", 4, 5),
+    UNKNOWN("Unclassified", 5, 0);
 
     companion object {
         fun fromRaw(raw: String?): RemovalTier = when (raw?.trim()?.lowercase()) {
@@ -21,6 +22,7 @@ enum class RemovalTier(
             "advanced" -> ADVANCED
             "expert" -> EXPERT
             "unsafe" -> UNSAFE
+            "developer", "developer_app", "developer app", "trusted" -> DEVELOPER
             else -> UNKNOWN
         }
     }

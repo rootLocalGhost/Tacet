@@ -875,6 +875,7 @@ private fun FilterAndSortSheet(
                         RemovalTier.ADVANCED,
                         RemovalTier.EXPERT,
                         RemovalTier.UNSAFE,
+                        RemovalTier.DEVELOPER,
                         RemovalTier.UNKNOWN,
                     ).forEach { tier ->
                         FilterChip(

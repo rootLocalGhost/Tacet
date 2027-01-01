@@ -184,7 +184,7 @@ class SnapshotsViewModel @Inject constructor(
             var skipped = 0
             for (entry in preset.packages) {
                 val pkg = installedMap[entry.packageName]
-                if (pkg == null || pkg.removalTier == RemovalTier.UNSAFE) {
+                if (pkg == null || pkg.removalTier == RemovalTier.UNSAFE || pkg.removalTier == RemovalTier.DEVELOPER) {
                     skipped++
                     continue
                 }

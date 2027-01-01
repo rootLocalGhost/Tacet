@@ -446,6 +446,7 @@ fun PackageDetailSheet(
 
                     val isHighRisk = item.removalTier == RemovalTier.UNSAFE ||
                         item.removalTier == RemovalTier.EXPERT ||
+                        item.removalTier == RemovalTier.DEVELOPER ||
                         guardrailReport?.requiresElevatedConfirmation == true
 
                     Button(

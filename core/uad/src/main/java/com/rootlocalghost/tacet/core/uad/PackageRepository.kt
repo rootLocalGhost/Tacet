@@ -318,6 +318,19 @@ class PackageRepository @Inject constructor(
                 ruleCount = 0,
                 lastSyncError = null,
             ),
+            DefinitionSourceEntity(
+                id = "community_rootlocalghost",
+                name = "rootLocalGhost Apps",
+                description = "Other open-source Android apps by rootLocalGhost (Arca, Speech, Papers, FinFlow, MetaShred, Rook), tagged separately as Developer.",
+                isBuiltIn = true,
+                isEnabled = true,
+                priority = 7,
+                remoteUrl = null,
+                bundledAssetName = "lists/rootlocalghost_apps.json",
+                lastUpdatedEpochMs = 0L,
+                ruleCount = 0,
+                lastSyncError = null,
+            ),
         )
 
         definitionSourceDao.insertIfAbsent(builtInSources)

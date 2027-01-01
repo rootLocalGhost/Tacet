@@ -8,7 +8,7 @@
   <strong>Silence the bloat.</strong> Rootless Android debloater built with Jetpack Compose, Material 3 Expressive, Shizuku, and UAD-ng.
 </p>
 
-> **Latest release:** Version **2.1.0** is now in release. The license is **AGPL-3.0**.
+> **Latest release:** Version **2.2.0** is now in release. The license is **AGPL-3.0**.
 
 ---
 

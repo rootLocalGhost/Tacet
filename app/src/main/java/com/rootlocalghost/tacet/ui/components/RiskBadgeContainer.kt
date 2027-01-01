@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Dangerous
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -37,11 +38,12 @@ fun RiskBadgeContainer(
         RemovalTier.ADVANCED -> Icons.Rounded.Tune
         RemovalTier.EXPERT -> Icons.Rounded.WarningAmber
         RemovalTier.UNSAFE -> Icons.Rounded.Dangerous
+        RemovalTier.DEVELOPER -> Icons.Rounded.Code
         RemovalTier.UNKNOWN -> Icons.AutoMirrored.Rounded.HelpOutline
     }
 
     val shape = when (tier) {
-        RemovalTier.RECOMMENDED -> CircleShape
+        RemovalTier.RECOMMENDED, RemovalTier.DEVELOPER -> CircleShape
         RemovalTier.UNSAFE -> MaterialTheme.shapes.extraSmall // Sharp tension for critical risk
         else -> MaterialTheme.shapes.small
     }

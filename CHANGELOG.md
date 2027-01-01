@@ -2,6 +2,18 @@
 
 All notable changes to Tacet are documented in this file.
 
+## [2.2.0] - 2027-01-01
+
+### Added
+- Pre-indexed package search engine (`PackageSearchIndex`) with pre-lowercased labels/package names/categories/sources/labels, pre-sorted order snapshots, incremental prefix narrowing, multi-token matching, and a bounded LRU query cache.
+- New **`Developer`** removal tier (`RemovalTier.DEVELOPER`) with a distinct teal badge and `Code` icon — separated from both **Recommended** and **Unclassified**.
+- Bundled **`rootLocalGhost Apps`** definition list (`lists/rootlocalghost_apps.json`) tagging `Arca` (`com.arca.expressive`), `Speech` (`com.rootlocalghost.speech`), `Papers` (`com.example.papers`), `FinFlow` (`com.rootlocalghost.finflow`), `MetaShred` (`com.rootlocalghost.metashred`), and `Rook!` (`com.rootlocalghost.rook`) as `Developer`, with preset-apply skip and slide-to-confirm protection.
+- Standalone safe ADB debloating script (`scripts/tacet-debloat.sh`) supporting `--preset`, `--list`, `--mode dry-run|freeze|uninstall|restore`, `--serial`, `--backup`, and automatic Developer app protection.
+- Unit tests for `PackageSearchIndex` covering multi-token search, prefix narrowing, LRU caching, sorting, and `RemovalTier.DEVELOPER`.
+
+### Changed
+- Reduced search filter debounce from 150 ms to 40 ms now that queries run against the pre-indexed cache.
+
 ## [2.1.0] - 2026-12-31
 
 ### Added
